@@ -1,5 +1,7 @@
 # Performance Optimizations Applied (Feb 2026)
 
+> Report storico. I risultati non rappresentano automaticamente la build corrente.
+
 ## Lighthouse Score Baseline: 84%
 
 ### Identified Issues:

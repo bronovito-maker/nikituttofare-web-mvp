@@ -1,5 +1,8 @@
 # ♻️ Workflow: Recupero Carrelli Abbandonati
 
+> Workflow legacy del vecchio funnel chat. Non e parte del sito pubblico
+> corrente.
+
 **File:** [`Workflow di Recupero Carrelli Abbandonati.json`](./Workflow%20di%20Recupero%20Carrelli%20Abbandonati.json)
 **ID:** `8Q27KpNKGoum_eC7jSCnu`
 

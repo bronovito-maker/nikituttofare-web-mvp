@@ -2,27 +2,35 @@
 ## App Interna Tecnico Android - Contesto Completo + Passi Operativi
 
 **Data:** 09/03/2026  
-**Stato:** Pronto per esecuzione  
+**Aggiornamento stato:** 27/07/2026
+**Stato:** Implementazione parziale; verificare il codice corrente prima di eseguire i passi
 **Obiettivo:** implementare un assistente Gemini stabile, contestuale per ticket, con voce in input, immagini (Gemini Vision), memoria per progetto e notifiche intelligenti.
+
+> Il customer flow `/api/assist` citato nelle sezioni storiche non e piu
+> pubblico e la route non esiste nel codice corrente. Le API AI attive sono
+> elencate in `CHAT_SYSTEM.md`. L'SDK e i modelli devono essere aggiornati solo
+> insieme a test d'integrazione.
 
 ## 1) Contesto Piattaforma (As-Is)
 Stack gia' in uso:
 - Frontend: Next.js (App Router) + TypeScript
 - Backend: Route handlers + Server Actions
 - DB/Auth/Storage: Supabase
-- AI chat esistente: Gemini su `/api/assist`
+- AI interna: Gemini sulle route `/api/technician/*`
 - Automazioni: n8n
 
 File gia' rilevanti:
-- `app/api/assist/route.ts` (integrazione Gemini attuale, customer flow)
-- `lib/system-prompt.ts` (prompt/chat rules customer)
+- `app/api/technician/assistant/route.ts`
+- `app/api/technician/inventory/smart-match/route.ts`
+- `app/api/technician/inventory/voice-parse/route.ts`
 - `scripts/test-ai-responses.ts` (test suite AI esistente)
 - `docs/PIANO_APP_INTERNA_TECNICO_ANDROID.md`
 - `docs/PIANO_APP_INTERNA_TECNICO_ANDROID_EXECUTION.md`
 
 Vincolo importante:
-- Il nuovo assistente tecnico non deve rompere il customer flow esistente.
-- Implementare endpoint separato tecnico: `app/api/technician/assistant/route.ts`.
+- L'assistente tecnico non deve reintrodurre una chat pubblica o esporre dati
+  di ticket diversi.
+- L'endpoint tecnico esiste gia: verificare e testare prima di estenderlo.
 
 ## 2) Obiettivo Gemini (To-Be)
 Per ogni ticket tecnico, Gemini deve:
@@ -248,4 +256,3 @@ Scelta architetturale:
   5. notifiche intelligenti
 
 Fine guida.
-

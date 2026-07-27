@@ -1,24 +1,34 @@
-# Security Upstream Watch (Next/PostCSS)
+# Monitoraggio sicurezza upstream
 
-## Current Status (2026-05-03)
-- `npm audit` reports 2 moderate vulnerabilities.
-- Root cause is transitive `postcss` bundled under `next`.
-- Project is already on latest available `next` (`16.2.4`) at the time of check.
+Ultimo aggiornamento: 27 luglio 2026.
 
-## Policy
-1. Run `npm run audit:watch` on every dependency update and before each deploy.
-2. If `next` patch/minor is released:
-   - update `next` and related `@next/*` packages
-   - run full pre-deploy suite
-   - re-check `npm audit`
-3. Close this watch only when `npm audit` no longer reports `next -> postcss`.
+Lo stato completo e mantenuto in `SECURITY_AND_TECH_DEBT.md`.
 
-## Fast Command Set
+## Stato corrente
+
+- `npm audit`: 0 vulnerabilita note.
+- Dipendenze transitive vulnerabili corrette tramite aggiornamenti e override
+  mirati.
+- Dipendenze inutilizzate o deprecate rimosse.
+- Node.js target: 24.15 LTS.
+
+## Versioni intenzionalmente vincolate
+
+- ESLint 9.39.5: ESLint 10 non e ancora compatibile con i plugin/parser
+  richiesti dalla configurazione Next.js corrente.
+- TypeScript 6.0.3: TypeScript 7 non e ancora supportato dalla toolchain
+  TypeScript-ESLint installata.
+
+## Controllo periodico
+
 ```bash
-npm run audit:watch
-npm install next@latest @next/bundle-analyzer@latest
-npm run lint
-npx tsc --noEmit
+npm outdated
+npm audit
+npm run audit
 npm test -- --run
 npm run build
 ```
+
+Gli override vanno rimossi quando il pacchetto padre incorpora direttamente la
+versione corretta. Non usare `npm audit fix --force` senza verificare peer
+dependency, build e suite completa.

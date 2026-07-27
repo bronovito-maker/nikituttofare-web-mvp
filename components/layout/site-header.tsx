@@ -2,136 +2,46 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { MessageCircle, LayoutDashboard, LogOut } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { MobileNav } from '@/components/layout/mobile-nav';
-import { createBrowserClient } from '@/lib/supabase-browser';
-import { useEffect, useState } from 'react';
+import { GENERAL_PHONE, GENERAL_PHONE_LINK } from '@/lib/constants';
 
-interface SiteHeaderProps {
-    cityName?: string;
-}
-
-export function SiteHeader({ cityName }: Readonly<SiteHeaderProps>) {
-    const pathname = usePathname();
-    const isAboutPage = pathname === '/about';
-    const [user, setUser] = useState<any>(null);
-    const [isLoaded, setIsLoaded] = useState(false);
-
-    useEffect(() => {
-        const checkUser = async () => {
-            try {
-                const supabase = createBrowserClient();
-                const { data, error } = await supabase.auth.getUser();
-                if (!error && data?.user) {
-                    setUser(data.user);
-                }
-            } catch (err) {
-                console.error("Error fetching user in SiteHeader:", err);
-            } finally {
-                setIsLoaded(true);
-            }
-        };
-        checkUser();
-    }, []);
-
+export function SiteHeader() {
     return (
-        <header className="sticky top-0 z-[9999] w-full border-b border-border bg-background shadow-sm">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-                {/* Logo & Brand */}
+        <header className="sticky top-0 z-[9999] w-full border-b border-slate-200/80 bg-[#fffdf8]/95 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-5">
                 <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                     <Link href="/" className="flex items-center gap-2 sm:gap-3">
                         <div className="relative h-9 sm:h-11 w-9 sm:w-11 overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow flex-shrink-0">
-                            <Image src="/logo_ntf.svg" alt="NikiTuttoFare Logo" fill className="object-cover" priority />
+                            <Image src="/logo_ntf.svg" alt="Logo NikiTuttoFare" fill className="object-cover" priority />
                         </div>
                         <div className="flex flex-col">
                             <span className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-foreground leading-none">
-                                Niki<span className="text-blue-600 dark:text-blue-400">Tuttofare</span>
+                                Niki<span className="text-blue-700 dark:text-blue-400">TuttoFare</span>
                             </span>
-                            <span className="hidden sm:block text-xs text-muted-foreground font-medium">Pronto Intervento H24</span>
+                            <span className="hidden sm:block text-xs text-muted-foreground font-medium">Cartongesso, muratura e finiture</span>
                         </div>
                     </Link>
                 </div>
 
-                {/* Right Actions */}
-                <div className="flex items-center gap-2 sm:gap-4">
-                    {/* Navigation Links or Contextual CTA */}
-                    <nav className="hidden md:flex items-center gap-4 mr-2">
-                        <Link
-                            href="/servizi"
-                            className={`text-sm font-medium transition-colors ${pathname === '/servizi' ? 'text-blue-600 font-bold' : 'text-muted-foreground hover:text-foreground'}`}
-                        >
-                            Servizi
-                        </Link>
-                        <Link
-                            href="/prezzi"
-                            className={`text-sm font-medium transition-colors ${pathname === '/prezzi' ? 'text-blue-600 font-bold' : 'text-muted-foreground hover:text-foreground'}`}
-                        >
-                            Prezzi
-                        </Link>
-                        <Link
-                            href="/business"
-                            className={`text-sm font-medium transition-colors ${pathname === '/business' ? 'text-blue-600 font-bold' : 'text-muted-foreground hover:text-foreground'}`}
-                        >
-                            Business
-                        </Link>
-                        {isAboutPage ? (
-                            <Button
-                                asChild
-                                size="sm"
-                                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-500/20 animate-in fade-in"
-                            >
-                                <Link href="/chat">
-                                    <MessageCircle className="w-4 h-4 mr-2" />
-                                    Avvia Chat
-                                </Link>
-                            </Button>
-                        ) : (
-                            <Link
-                                href="/about"
-                                className={`text-sm font-medium transition-colors ${pathname === '/about' ? 'text-blue-600 font-bold' : 'text-muted-foreground hover:text-foreground'}`}
-                            >
-                                Chi Sono
-                            </Link>
-                        )}
+                <div className="flex items-center gap-4">
+                    <nav className="hidden lg:flex items-center gap-5">
+                        <Link href="/#services" className="text-sm font-bold text-slate-600 hover:text-blue-700 dark:text-slate-300">Servizi</Link>
+                        <Link href="/#works" className="text-sm font-bold text-slate-600 hover:text-blue-700 dark:text-slate-300">Lavori realizzati</Link>
+                        <Link href="/#about" className="text-sm font-bold text-slate-600 hover:text-blue-700 dark:text-slate-300">Chi sono</Link>
+                        <Link href="/#contact" className="text-sm font-bold text-slate-600 hover:text-blue-700 dark:text-slate-300">Contatti</Link>
                     </nav>
 
-                    {/* Active Badge (Hidden on small screens) */}
-                    <div className="hidden lg:flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1.5 rounded-full border border-emerald-200/50 dark:border-emerald-800/50">
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                    <a
+                        href={GENERAL_PHONE_LINK}
+                        className="hidden md:flex items-center gap-3 rounded-xl bg-blue-700 px-4 py-2.5 text-white shadow-lg shadow-blue-900/15 transition-colors hover:bg-blue-800"
+                    >
+                        <Phone className="h-5 w-5" />
+                        <span>
+                            <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-100">Chiama Niki</span>
+                            <span className="block text-base font-black leading-tight">+39 {GENERAL_PHONE}</span>
                         </span>
-                        <span className="hidden xl:inline">Niki è operativo a <strong>{cityName ? `${cityName} e dintorni` : 'Rimini e Riccione'}</strong></span>
-                    </div>
-
-                    <div className="hidden md:flex items-center gap-2">
-                        <ThemeToggle />
-                        {isLoaded && (
-                            user ? (
-                                <div className="flex items-center gap-2">
-                                    <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm rounded-full px-4">
-                                        <Link href={user.user_metadata?.role === 'technician' ? "/technician/dashboard" : "/dashboard"}>
-                                            <LayoutDashboard className="w-4 h-4 mr-2" />
-                                            Dashboard
-                                        </Link>
-                                    </Button>
-                                    <Button asChild variant="outline" size="sm" className="text-xs sm:text-sm rounded-full px-4 border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700">
-                                        <Link href="/auth/signout">
-                                            <LogOut className="w-4 h-4 mr-2" />
-                                            Esci
-                                        </Link>
-                                    </Button>
-                                </div>
-                            ) : (
-                                <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm rounded-full px-5 shadow-lg transition-all hover:scale-105">
-                                    <Link href="/login">Area Riservata</Link>
-                                </Button>
-                            )
-                        )}
-                    </div>
+                    </a>
 
                     <div className="md:hidden">
                         <MobileNav />

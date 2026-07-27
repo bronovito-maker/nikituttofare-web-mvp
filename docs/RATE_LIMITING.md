@@ -229,6 +229,6 @@ export async function checkRateLimit(key: string) {
 
 ## Related Documentation
 
-- [API Documentation](./API.md)
-- [Security Best Practices](./SECURITY.md)
-- [Review System](./REVIEW_SYSTEM.md)
+- [Sicurezza e debito tecnico](./SECURITY_AND_TECH_DEBT.md)
+- [Regole di progetto](./PROJECT_RULES.md)
+- [Workflow correnti](./WORKFLOWS.md)

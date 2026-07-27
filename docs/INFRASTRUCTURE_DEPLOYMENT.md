@@ -1,76 +1,85 @@
-# Infrastruttura & Migrazione n8n - Manuale Operativo
+# Infrastruttura e deploy
 
-Questo documento serve come riferimento unico per la gestione dell'infrastruttura di produzione, con focus particolare sulla migrazione di n8n su Railway e il collegamento con il Frontend su Vercel.
+Ultimo aggiornamento: 27 luglio 2026.
 
-## 1. Architettura del Sistema
+## Componenti
 
-Il sistema adotta un'architettura a microservizi distribuiti per garantire scalabilità e resilienza.
-
-**Flusso Dati:**
 ```mermaid
 graph TD
-    User[Utente Finale] -->|HTTPS| Vercel[Vercel (Next.js Frontend)]
-    Vercel -->|Webhook POST /api/chat| Railway[Railway (n8n Automation)]
-    Railway -->|Query/Mutations| Supabase[(Supabase DB)]
-    Railway -->|API Call| Gemini[Google Gemini AI]
-    Railway -->|API Call| Telegram[Telegram Bot]
-    Railway -->|Response JSON| Vercel
-    Vercel -->|UI Update| User
+    User[Visitatore] --> Next[Next.js]
+    Next --> Supabase[(Supabase)]
+    Next --> Sentry[Sentry]
+    Next --> Analytics[Vercel Analytics e Clarity]
+    Next --> N8N[n8n su Railway]
+    N8N --> Telegram[Telegram]
+    Tech[Area tecnico] --> Next
+    Next --> Gemini[Google Gemini]
 ```
 
-## 2. Checklist Migrazione n8n (Railway)
+Il sito pubblico usa telefono e WhatsApp come conversione primaria. Supabase,
+n8n, Telegram e Gemini supportano aree interne e workflow applicativi, non la
+navigazione commerciale principale.
 
-### Setup Iniziale
-1.  Crea un nuovo progetto su **[Railway.app](https://railway.app)**.
-2.  Aggiungi un nuovo servizio selezionando **Docker Image**.
-3.  Immagine: `n8nio/n8n:latest` (consigliato pinnare una versione specifica per stabilità, es. `n8nio/n8n:1.x.x`).
+## Runtime e build
 
-### Variabili d'Ambiente (Railway)
-Configura le seguenti variabili nel tab *Variables* del servizio n8n. **Queste sono critiche per il funzionamento.**
+- Node.js: 24.15 LTS.
+- Build: `npm run build`.
+- Avvio: `npm start`.
+- Output Next.js: standalone.
 
-| Chiave | Valore / Descrizione |
-| :--- | :--- |
-| `N8N_ENCRYPTION_KEY` | **CRITICO**: Stringa alfanumerica casuale per criptare le credenziali nel DB. **Salvala in un password manager.** Se persa, perdi l'accesso a tutte le credenziali salvate. |
-| `N8N_HOST` | Il dominio pubblico generato da Railway (es. `n8n-production.up.railway.app`). |
-| `N8N_PORT` | `5678` |
-| `N8N_PROTOCOL` | `https` |
-| `WEBHOOK_URL` | `https://${N8N_HOST}/` (Assicura che i link dei webhook nell'UI siano corretti). |
-| `N8N_PROXY_HOPS` | `1` (Risolve errore `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` su Railway). |
-| `N8N_BASIC_AUTH_ACTIVE`| `true` (Protegge l'accesso alla dashboard n8n). |
-| `N8N_BASIC_AUTH_USER` | Tuo username amministratore. |
-| `N8N_BASIC_AUTH_PASSWORD`| Tua password amministratore. |
+Next.js non copia automaticamente `public` e `.next/static` nel bundle
+standalone. Dopo `next build`, `scripts/prepare-standalone.mjs` copia gli asset
+necessari. Non avviare direttamente un bundle prodotto saltando questo script.
 
-### Persistenza Dati (Volume)
-⚠️ **Fondamentale**: Senza un volume persistente, perderai tutti i workflow a ogni riavvio/deploy.
+```bash
+npm install
+npm run audit
+npm test -- --run
+npm run build
+npm start
+```
 
-1.  Vai su **Settings** del servizio n8n in Railway.
-2.  Scorri fino alla sezione **Volumes**.
-3.  Aggiungi un volume montato su: `/home/node/.n8n`.
+## Variabili principali
 
-## 3. Configurazione Vercel (Frontend)
+| Variabile | Ambito |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | browser e server |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | browser e server |
+| `SUPABASE_SERVICE_ROLE_KEY` | solo server |
+| `GOOGLE_GEMINI_API_KEY` | solo server, funzionalita AI interne |
+| `NEXT_PUBLIC_SENTRY_DSN` | osservabilita produzione |
+| `SENTRY_AUTH_TOKEN` | CI, upload source map |
+| `N8N_WEBHOOK_URL` | server |
+| `N8N_SIGNING_SECRET` | server, firma HMAC |
+| `TELEGRAM_BOT_TOKEN` | server |
 
-Dopo aver avviato n8n su Railway, devi istruire il Frontend su Vercel a parlare con la nuova istanza.
+Le variabili server non devono avere prefisso `NEXT_PUBLIC_`.
 
-1.  Vai su **Vercel Dashboard** > Seleziona Progetto > **Settings** > **Environment Variables**.
-2.  Aggiorna le seguenti variabili (o aggiungile se mancano):
+## Sentry
 
-| Variabile Vercel | Valore da Inserire |
-| :--- | :--- |
-| `N8N_WEBHOOK_URL` | **URL di Produzione**: `https://<TUO-DOMINIO-RAILWAY>/webhook/<tuo-endpoint-chat>` <br> *Nota: Copialo direttamente dal nodo Webhook in n8n (tab Production).* |
-| `N8N_SIGNING_SECRET` | **MATCH OBBLIGATORIO**: Deve essere identico al segreto che imposti/leggi nel frontend o nel backend (se usi validazione HMAC). |
-| `N8N_SECRET_TOKEN` | **HEADER AUTH**: Token da inserire nel nodo Webhook di n8n (Credential Type: Header Auth). |
+Sentry viene inizializzato in `instrumentation-client.ts`,
+`sentry.server.config.ts` e `sentry.edge.config.ts`. Le source map vengono
+caricate soltanto se `CI=true` e `SENTRY_AUTH_TOKEN` e disponibile. In assenza
+del token la build locale continua senza tentare upload.
 
-### Verifica Funzionale
-1.  Attiva il workflow su n8n (Switch **Active** in alto a destra su verde).
-2.  Apri il sito di produzione (versione Vercel).
-3.  Invia un messaggio nella chat.
-4.  Controlla la tab **Executions** su n8n Railway:
-    -   **Successo**: Esecuzione verde.
-    -   **Errore**: Se non appare nulla, l'URL su Vercel è errato.
-    -   **401/403**: Il `N8N_SIGNING_SECRET` o i token di auth non corrispondono.
+## n8n e Railway
 
-## 4. Sicurezza & Best Practices
+- Usare una versione n8n esplicitamente fissata, non `latest`.
+- Conservare `N8N_ENCRYPTION_KEY` in un password manager.
+- Montare un volume persistente su `/home/node/.n8n`.
+- Impostare `WEBHOOK_URL`, `N8N_HOST`, `N8N_PROTOCOL=https` e proxy hops.
+- Proteggere dashboard e webhook.
+- Il frontend firma le richieste al proxy n8n con HMAC.
+- Sviluppare e provare i workflow fuori dalla produzione prima della
+  promozione.
 
--   **Secret Rotation**: Se sospetti che `N8N_ENCRYPTION_KEY` o `N8N_BASIC_AUTH_PASSWORD` siano compromessi, ruotali immediatamente e riavvia il servizio (⚠️ Attenzione: il cambio della encryption key invaliderà le credenziali salvate in n8n).
--   **Workflow Active**: Ricorda che cliccare "Execute Node" nell'editor è solo per test. Per la produzione il workflow deve essere salvato e attivato.
--   **Environment Promotion**: Evita di modificare workflow "live" in produzione. Sviluppa su n8n locale, esporta il JSON, e importa su Railway.
+## Gate di deploy
+
+Il deploy puo proseguire quando:
+
+- audit, TypeScript, lint, unit test e build sono verdi;
+- penetration test e smoke test sono completati;
+- la runtime e Node.js 24.15 LTS;
+- le variabili produzione sono presenti;
+- Sonar e Sentry CI dispongono dei rispettivi token;
+- ogni eccezione e registrata in `SECURITY_AND_TECH_DEBT.md`.

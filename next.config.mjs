@@ -12,6 +12,9 @@ const bundleAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 });
 
+const shouldUploadSentrySourceMaps =
+  process.env.CI === 'true' && Boolean(process.env.SENTRY_AUTH_TOKEN);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Questa opzione risolve problemi di compatibilità con alcune librerie
@@ -35,6 +38,8 @@ const nextConfig = {
       exclude: ['error', 'warn'],
     } : false,
   },
+
+  reactCompiler: false,
 
   // Webpack optimizations for production
   webpack: (config, { isServer, webpack }) => {
@@ -207,6 +212,10 @@ export default bundleAnalyzer(withSentryConfig(nextConfig, {
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
+
+  sourcemaps: {
+    disable: !shouldUploadSentrySourceMaps,
+  },
 
   // For all available options, see:
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/

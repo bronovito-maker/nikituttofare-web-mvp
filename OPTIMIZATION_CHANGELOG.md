@@ -1,5 +1,7 @@
 # Performance Optimization Changelog
 
+> Changelog storico. Per lo stato corrente consultare `docs/README.md`.
+
 **Date:** 2026-02-06
 **Completed by:** Claude Sonnet 4.5
 

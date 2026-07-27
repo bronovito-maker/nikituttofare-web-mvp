@@ -1,5 +1,7 @@
 # Lighthouse Perfect Score Optimizations
 
+> Report storico. Le metriche devono essere rimisurate sulla build corrente.
+
 **Date:** 2026-02-06
 **Base LCP:** 1.5s (Excellent) ✅
 **Goal:** Eliminate TBT warnings, fix PWA compliance, prevent CLS

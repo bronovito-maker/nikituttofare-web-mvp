@@ -1,5 +1,8 @@
 # 🛠️ Workflow: Tool - Save Ticket
 
+> Workflow interno/legacy. Verificare autenticazione, firma HMAC e schema
+> corrente prima di riutilizzarlo.
+
 **File:** [`Tool - Save Ticket.json`](./Tool%20-%20Save%20Ticket.json)
 **ID:** `zgpY-BqQHsSnNzpM0JIMH`
 

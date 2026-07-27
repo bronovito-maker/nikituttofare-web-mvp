@@ -1,22 +1,10 @@
-// tailwind.config.ts
-import type { Config } from "tailwindcss"
-import tailwindcssAnimate from "tailwindcss-animate"
-
 const config = {
-  darkMode: ["class"],
+  darkMode: "class",
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
-  ],
-  // Safelist for dynamic classes (prevents purging)
-  safelist: [
-    // Gradient colors for feature cards
-    'from-blue-600', 'to-blue-500',
-    'from-purple-600', 'to-purple-500',
-    'from-green-600', 'to-green-500',
-    'from-orange-600', 'to-orange-500',
   ],
   prefix: "",
   theme: {
@@ -131,7 +119,7 @@ const config = {
   		}
   	}
   },
-  plugins: [tailwindcssAnimate, require("tailwindcss-animate")],
-} satisfies Config
+  plugins: [],
+};
 
-export default config
+export default config;

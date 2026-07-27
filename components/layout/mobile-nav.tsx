@@ -2,41 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { m, AnimatePresence } from 'framer-motion';
-import { Menu, Home, Info, MessageSquare, LogIn, HardHat, LogOut, LayoutDashboard, Building2, FileText } from 'lucide-react';
+import { Menu, Home, Info, MessageCircle, HardHat, FolderKanban, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useTheme } from 'next-themes';
-import { Sun, Moon } from 'lucide-react';
-import { createBrowserClient } from '@/lib/supabase-browser';
+import { GENERAL_PHONE, GENERAL_PHONE_LINK, WHATSAPP_LINK } from '@/lib/constants';
 
 export function MobileNav() {
     const [isOpen, setIsOpen] = useState(false);
-    const pathname = usePathname();
-    const { setTheme, resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-    const [user, setUser] = useState<any>(null);
-
-    useEffect(() => {
-        setMounted(true);
-        const checkUser = async () => {
-            try {
-                const supabase = createBrowserClient();
-                const { data, error } = await supabase.auth.getUser();
-                if (!error && data?.user) {
-                    setUser(data.user);
-                }
-            } catch (err) {
-                console.error("Error fetching user in MobileNav:", err);
-            }
-        };
-        checkUser();
-    }, []);
-
-    // Close menu when route changes
-    useEffect(() => {
-        setIsOpen(false);
-    }, [pathname]);
 
     // Prevent body scroll when menu is open
     useEffect(() => {
@@ -52,22 +24,11 @@ export function MobileNav() {
 
     const baseMenuItems = [
         { href: '/', label: 'Home', icon: Home },
-        { href: '/servizi', label: 'Servizi', icon: HardHat },
-        { href: '/prezzi', label: 'Listino Prezzi', icon: FileText },
-        { href: '/business', label: 'Clienti Business', icon: Building2 },
-        { href: '/about', label: 'Chi Siamo', icon: Info },
-        { href: '/chat', label: 'Parla con Niki', icon: MessageSquare },
+        { href: '/#services', label: 'Servizi', icon: HardHat },
+        { href: '/#works', label: 'Lavori realizzati', icon: FolderKanban },
+        { href: '/#about', label: 'Chi sono', icon: Info },
+        { href: '/#contact', label: 'Contatti', icon: MessageCircle },
     ];
-
-    const authMenuItems = user ? [
-        { href: user.user_metadata?.role === 'technician' ? "/technician/dashboard" : "/dashboard", label: 'Dashboard', icon: LayoutDashboard },
-        { href: '/auth/signout', label: 'Esci', icon: LogOut, className: 'text-red-500' },
-    ] : [
-        { href: '/login', label: 'Area Clienti', icon: LogIn },
-        { href: '/technician/login', label: 'Area Tecnici', icon: HardHat },
-    ];
-
-    const menuItems = [...baseMenuItems, ...authMenuItems];
 
     return (
         <>
@@ -107,45 +68,31 @@ export function MobileNav() {
                             </div>
 
                             <nav className="flex-1 px-6 py-4 space-y-4 overflow-y-auto">
-                                {menuItems.map((item: any) => {
+                                {baseMenuItems.map((item) => {
                                     const Icon = item.icon;
-                                    const isActive = pathname === item.href;
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
                                             onClick={() => setIsOpen(false)}
-                                            className={`flex items-center gap-4 px-4 py-4 rounded-2xl transition-all duration-200 group ${isActive
-                                                ? 'bg-primary/10 text-primary font-bold'
-                                                : item.className || 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                                                }`}
+                                            className="flex items-center gap-4 rounded-2xl px-4 py-4 text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
                                         >
-                                            <Icon className={`w-6 h-6 ${isActive ? 'text-primary' : (item.className ? 'text-current' : 'text-muted-foreground group-hover:text-foreground')} transition-colors`} />
+                                            <Icon className="h-6 w-6 text-blue-700" />
                                             <span className="text-lg font-bold">{item.label}</span>
                                         </Link>
                                     );
                                 })}
                             </nav>
 
-                            <div className="p-6 mt-auto space-y-6">
-                                {/* Theme Toggle Row */}
-                                <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-muted/50 border border-border">
-                                    <span className="text-sm font-medium text-foreground sr-only">Tema</span>
-                                    <Button
-                                        variant="ghost"
-                                        className="w-full justify-start gap-2"
-                                        onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-                                    >
-                                        {mounted ? (
-                                            <>
-                                                {resolvedTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-                                                <span>{resolvedTheme === 'dark' ? 'Modalità Chiara' : 'Modalità Scura'}</span>
-                                            </>
-                                        ) : (
-                                            <span className="w-5 h-5" /> // Placeholder to prevent layout shift
-                                        )}
-                                    </Button>
-                                </div>
+                            <div className="p-6 mt-auto space-y-3">
+                                <a href={GENERAL_PHONE_LINK} className="flex h-14 items-center justify-center gap-2 rounded-xl bg-blue-700 text-lg font-black text-white">
+                                    <Phone className="h-5 w-5" />
+                                    Chiama +39 {GENERAL_PHONE}
+                                </a>
+                                <a href={`${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20avrei%20bisogno%20di%20un%20lavoro%20a%20%5BCOMUNE%5D.%20Si%20tratta%20di%3A%20%5BBREVE%20DESCRIZIONE%5D.%20Ti%20invio%20alcune%20foto.`} target="_blank" rel="noopener noreferrer" className="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-lg font-black text-slate-950">
+                                    <MessageCircle className="h-5 w-5" />
+                                    WhatsApp
+                                </a>
                                 <p className="text-xs text-center text-slate-500">
                                     © {new Date().getFullYear()} NikiTuttoFare
                                 </p>

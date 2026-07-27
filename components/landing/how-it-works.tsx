@@ -5,26 +5,26 @@ export function HowItWorks() {
     const steps = [
         {
             icon: MessageSquare,
-            title: "Chatta con Niki",
-            description: "Raccontami il guasto in chat sul sito o su whatsapp. Se mi mandi una foto, posso capire il problema ancora più velocemente. Se hai fretta mi puoi chiamare.",
+            title: "Invia foto e informazioni",
+            description: "Chiamami per spiegare il lavoro oppure invia su WhatsApp foto panoramiche e ravvicinate, indicando la zona.",
             lightIconBg: "bg-blue-100 text-blue-600",
         },
         {
             icon: Sparkles,
-            title: "Organizzo l'uscita",
-            description: "Il mio assistente mi gira subito i tuoi dati. Questo mi permette di capire cosa serve e preparare i pezzi di ricambio necessari.",
+            title: "Prima valutazione",
+            description: "Verifico che l'intervento rientri nei servizi disponibili e raccolgo le informazioni utili per capire lavorazioni e fattibilità.",
             lightIconBg: "bg-purple-100 text-purple-600",
         },
         {
             icon: Wrench,
-            title: "Arrivo da te",
-            description: "Ti confermo l'orario e arrivo a casa tua entro 2 ore per le emergenze, con tutto il necessario per risolvere.",
+            title: "Sopralluogo e preventivo",
+            description: "Per i lavori che lo richiedono organizziamo un sopralluogo e definiamo materiali, tempi, costo e condizioni dell'intervento.",
             lightIconBg: "bg-orange-100 text-orange-600",
         },
         {
             icon: CheckCircle,
-            title: "Problema Risolto",
-            description: "Lavoro eseguito a regola d'arte, pulizia finale e ricevuta cartacea o digitale rilasciata sul posto. Semplice e garantito.",
+            title: "Esecuzione programmata",
+            description: "Concordiamo le date e porto a termine il lavoro con protezione degli ambienti, pulizia finale e finiture coordinate.",
             lightIconBg: "bg-emerald-100 text-emerald-600",
         },
     ];

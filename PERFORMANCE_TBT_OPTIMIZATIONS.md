@@ -1,5 +1,7 @@
 # Performance Optimizations - TBT Reduction (89% → 94%+)
 
+> Report storico. Le metriche devono essere rimisurate sulla build corrente.
+
 **Date:** 2026-02-06
 **Target:** Ridurre TBT da 430ms a <200ms per raggiungere Performance Score 94%+
 

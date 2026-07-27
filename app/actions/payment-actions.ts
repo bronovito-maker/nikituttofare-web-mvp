@@ -91,7 +91,7 @@ export async function markTicketAsPaid(
                 // payment_method: method,
                 // payment_recorded_at: new Date().toISOString(),
                 // payment_recorded_by: user.id,
-            } as Record<string, unknown>)
+            })
             .eq('id', ticketId)
 
         if (updateError) {

@@ -1,5 +1,8 @@
 # 🧠 Workflow: AI Chat Agent
 
+> Workflow legacy, non collegato al percorso pubblico corrente. Non riattivare
+> senza riallineare contratto AI, test e documentazione.
+
 **File:** [`AI Agent.json`](./AI%20Agent.json)
 **ID:** `Ch8iTXvpXrn0cH_NEAlkq`
 

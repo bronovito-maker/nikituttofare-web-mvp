@@ -1,5 +1,7 @@
 # Lighthouse Performance Results - Optimization Impact
 
+> Risultati storici. Non costituiscono una misurazione della build corrente.
+
 **Date:** 2026-02-06
 **Test:** Before (Production Site) vs After (Localhost)
 

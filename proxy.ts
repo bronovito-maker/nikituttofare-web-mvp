@@ -1,7 +1,44 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const LEGACY_SECTION_REDIRECTS: Record<string, string> = {
+    '/about': '/#about',
+    '/business': '/',
+    '/chat': '/#contact',
+    '/contact': '/#contact',
+    '/handyman': '/',
+    '/indice-zone': '/#areas',
+    '/login': '/',
+    '/prezzi': '/#method',
+    '/servizi': '/#services',
+};
+
+const LEGACY_CITY_SLUGS = new Set([
+    'bellaria',
+    'cattolica',
+    'coriano',
+    'misano-adriatico',
+    'morciano',
+    'riccione',
+    'rimini',
+    'san-marino',
+    'santarcangelo',
+    'verucchio',
+]);
+
 export async function proxy(request: NextRequest) {
+    const pathname = request.nextUrl.pathname;
+    const sectionDestination = LEGACY_SECTION_REDIRECTS[pathname];
+
+    if (sectionDestination) {
+        return NextResponse.redirect(new URL(sectionDestination, request.url), 301);
+    }
+
+    const firstPathSegment = pathname.split('/').filter(Boolean)[0];
+    if (firstPathSegment && LEGACY_CITY_SLUGS.has(firstPathSegment)) {
+        return NextResponse.redirect(new URL('/', request.url), 301);
+    }
+
     let response = NextResponse.next({
         request: {
             headers: request.headers,
@@ -66,12 +103,10 @@ export async function proxy(request: NextRequest) {
     // Route Protection & Role Logic
     // =========================================================================
     const nextUrl = request.nextUrl;
-    const pathname = nextUrl.pathname;
-
     const isDashboard = pathname.startsWith('/dashboard');
-    const isAdmin = pathname.startsWith('/admin');
+    const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+    const isAdminAccess = pathname === '/admin-access';
     const isTechnician = pathname.startsWith('/technician');
-    const isAuthRoute = pathname === '/login' || pathname === '/register';
     const isTechnicianAuthRoute = pathname === '/technician/login' || pathname === '/technician/register';
 
     // Helper: Check roles
@@ -112,16 +147,14 @@ export async function proxy(request: NextRequest) {
     // 2. Client Dashboard Protection
     if (isDashboard) {
         if (!user) {
-            const loginUrl = new URL("/login", request.url);
-            loginUrl.searchParams.set("next", pathname);
-            return NextResponse.redirect(loginUrl);
+            return NextResponse.redirect(new URL("/", request.url));
         }
     }
 
     // 3. Admin Protection
     if (isAdmin) {
         if (!user) {
-            return NextResponse.redirect(new URL("/login", request.url));
+            return NextResponse.redirect(new URL("/admin-access", request.url));
         }
 
         // Strict Admin Check
@@ -131,21 +164,9 @@ export async function proxy(request: NextRequest) {
         }
     }
 
-    // 4. Redirect logged-in users away from standard login
-    if (isAuthRoute && user) {
-        const nextParam = nextUrl.searchParams.get('next');
-        if (nextParam) {
-            return NextResponse.redirect(new URL(nextParam, request.url));
-        }
-
-        // Redirect based on role
-        if (isTechnicianUser) {
-            return NextResponse.redirect(new URL("/technician/dashboard", request.url));
-        }
-        if (isAdminUser) {
-            return NextResponse.redirect(new URL("/admin", request.url));
-        }
-        return NextResponse.redirect(new URL("/dashboard", request.url));
+    // Keep the private admin entry point out of the public customer journey.
+    if (isAdminAccess && user) {
+        return NextResponse.redirect(new URL(isAdminUser ? "/admin" : "/", request.url));
     }
 
     return response;

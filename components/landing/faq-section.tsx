@@ -4,28 +4,28 @@ import { FAQAccordion, type FAQItem } from '@/components/ui/faq-accordion';
 
 const FAQ_ITEMS: FAQItem[] = [
     {
-        question: 'Come funziona la chatbot Niki?',
-        answer: "Descrivi il tuo problema a Niki come se parlassi con un amico. L'AI analizza la richiesta, identifica il tipo di intervento e organizza il mio arrivo prioritario da te. Di solito sono lì in meno di 2 ore.",
+        question: 'Come funziona la richiesta iniziale?',
+        answer: "Puoi inviare una descrizione del lavoro, la zona e alcune foto. Le uso per capire se l'intervento rientra nei servizi disponibili e per impostare la valutazione iniziale.",
     },
     {
-        question: 'Quanto costa un intervento?',
-        answer: 'I prezzi sono calcolati in modo trasparente usando i listini ufficiali della Regione Emilia-Romagna. Ricevi una stima prima dell\'arrivo del tecnico, e il prezzo finale rispecchia esattamente il lavoro svolto. Nessuna sorpresa.',
+        question: 'Come viene definito il preventivo?',
+        answer: 'Il preventivo dipende da lavorazioni, materiali, accessibilità e finiture richieste. Quando serve organizzo un sopralluogo per definire in modo chiaro costo, tempi e condizioni.',
     },
     {
-        question: 'Come vengono selezionati i tecnici?',
-        answer: 'Sono io a intervenire personalmente. Sono un professionista certificato e assicurato. Metto la mia firma su ogni lavoro e ne garantisco la qualità totale.',
+        question: 'Chi segue il lavoro?',
+        answer: 'Parli direttamente con la persona che segue il lavoro dal primo contatto fino alla consegna. Quando una parte richiede abilitazioni specifiche, viene coinvolto un professionista abilitato.',
     },
     {
-        question: 'Quali zone coprite?',
-        answer: 'Attualmente intervengo personalmente su Rimini, Riccione, Cattolica, Santarcangelo, Bellaria e tutta la Riviera Romagnola.',
+        question: 'Quali zone servi?',
+        answer: 'Opero principalmente su Riccione, Rimini, Misano Adriatico, Coriano, Cattolica e località vicine. Valuto anche trasferte più ampie quando il lavoro è adeguato.',
     },
     {
-        question: 'Posso richiedere un preventivo senza impegno?',
-        answer: 'Assolutamente sì. Chatta con Niki, descrivi il problema e riceverai una stima indicativa. Non sei obbligato a procedere. Decidi tu quando e se confermare l\'intervento.',
+        question: 'Accetti anche piccoli interventi urgenti?',
+        answer: 'Il sito è dedicato soprattutto a lavori programmati di modifica, ripristino e completamento degli ambienti, organizzati con sopralluogo o valutazione preliminare.',
     },
     {
-        question: 'Come funziona il Passaporto Digitale?',
-        answer: 'Ogni asset (caldaia, condizionatore, impianto elettrico) ha un suo "passaporto" dove registriamo tutti gli interventi. Così sai sempre quando è stata fatta l\'ultima manutenzione e cosa è stato sostituito.',
+        question: 'La tinteggiatura è un servizio autonomo?',
+        answer: 'La tinteggiatura viene proposta principalmente come completamento di opere in cartongesso, muratura o ripristino, per consegnare un risultato uniforme.',
     },
 ];
 
@@ -52,7 +52,7 @@ export function FAQSection() {
             <FAQAccordion
                 items={FAQ_ITEMS}
                 title="Domande Frequenti"
-                subtitle="Tutto quello che devi sapere su NikiTuttoFare"
+                subtitle="Informazioni utili prima di richiedere un sopralluogo o una valutazione"
                 sectionClassName="bg-background"
             />
         </>

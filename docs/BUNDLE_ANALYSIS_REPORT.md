@@ -1,5 +1,8 @@
 # Bundle Analysis Report
 
+> Report storico del 6 febbraio 2026. Dipendenze, componenti e stime vanno
+> rimisurati sulla build corrente.
+
 **Date:** 2026-02-06
 **Analyzer:** Automated Script + Lighthouse
 

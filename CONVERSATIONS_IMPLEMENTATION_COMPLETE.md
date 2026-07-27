@@ -1,5 +1,7 @@
 # ✅ Implementazione Storico Conversazioni - COMPLETATA
 
+> Documento storico. Non descrive il sito pubblico corrente. Consultare `docs/README.md`.
+
 **Data:** 2025-02-07
 **Status:** ✅ Build verificato, pronto per deploy
 **Commit:** `11c0760` + `0b13608`

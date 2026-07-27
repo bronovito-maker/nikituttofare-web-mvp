@@ -1,5 +1,7 @@
 # Final Performance Report - All Optimizations
 
+> Report storico. I risultati non rappresentano automaticamente la build corrente.
+
 **Date:** 2026-02-06
 **Tests:** 3 Lighthouse audits (Original Production vs. Localhost Tests)
 

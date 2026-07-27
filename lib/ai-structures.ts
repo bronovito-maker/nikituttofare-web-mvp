@@ -26,7 +26,12 @@ export const PriceEstimateSchema = z.object({
 // Definiamo lo schema generale della risposta AI
 export const AIResponseSchema = z.object({
   type: z.enum(['text', 'form', 'recap', 'booking_summary', 'confirmation', 'auth_required', 'price_estimate']),
-  content: z.union([z.string(), FormSchema, PriceEstimateSchema, z.record(z.any())]),
+  content: z.union([
+    z.string(),
+    FormSchema,
+    PriceEstimateSchema,
+    z.record(z.string(), z.unknown()),
+  ]),
 });
 
 // Tipi inferiti per un uso sicuro nel frontend

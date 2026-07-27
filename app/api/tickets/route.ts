@@ -30,7 +30,7 @@ const VALID_PRIORITIES = ['low', 'medium', 'high', 'emergency'] as const;
 
 const CreateTicketSchema = z.object({
   category: z.enum(VALID_CATEGORIES, {
-    errorMap: () => ({ message: 'Categoria non valida. Scegli tra le opzioni disponibili.' })
+    error: 'Categoria non valida. Scegli tra le opzioni disponibili.'
   }),
   description: z
     .string()

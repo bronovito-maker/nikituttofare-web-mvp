@@ -1,5 +1,8 @@
 # 🤖 NikiTuttoFare n8n Architecture
 
+> Documentazione dei workflow applicativi legacy/interni. Il sito pubblico
+> corrente non usa una chat AI; vedere `docs/SITE_REPOSITIONING.md`.
+
 Questa directory contiene la documentazione e i file JSON dei workflow di automazione che alimentano l'intelligenza di NikiTuttoFare.
 
 ## 🗺️ Mappa dei Workflow

@@ -1,71 +1,78 @@
-# 📏 Project Rules & Standards
+# Regole di progetto
 
-**Status:** Enterprise Premium (Strict Enforcement)
+Ultimo aggiornamento: 27 luglio 2026.
 
-Questo documento definisce gli standard tecnici, stilistici e di sviluppo per il progetto NikiTuttoFare. Ogni PR o modifica deve aderire a queste regole.
+## Stack vincolante
 
----
+- Next.js 16 con App Router e Server Components di default.
+- React 19 e TypeScript strict; evitare `any` e validare gli input esterni.
+- Tailwind CSS 4 con token definiti in `app/globals.css`.
+- Radix/Shadcn per componenti accessibili.
+- Supabase per database, Auth, Storage e Realtime.
+- Zod 4 per API, form e dati non affidabili.
+- Node.js 24.15 LTS per sviluppo, CI e produzione.
 
-## 1. Tech Stack (Strict)
+Non aggiornare major version incompatibili soltanto per azzerare
+`npm outdated`. Prima vanno verificati peer dependency, lint, TypeScript, build
+e test.
 
-*   **Framework:** Next.js 14+ (App Router). Utilizzare SEMPRE Server Components di default.
-*   **Language:** TypeScript (Strict Mode). `any` è vietato.
-*   **Styling:** Tailwind CSS + Shadcn UI.
-    *   Usa i token di colore semantici (`bg-brand-action`, `text-slate-900`) definiti in `globals.css`.
-    *   Nessun CSS inline o file `.css` separati (eccetto globals).
-*   **State:**
-    *   Global: Zustand (solo per UI state, auth, chat).
-    *   Server Data: React Query o Native Fetch dentro Server Components.
-*   **Validation:** Zod per Tutto. API Inputs, Forms, Environment Variables.
-*   **Database:** Supabase (PostgreSQL). Accesso via `@supabase/ssr`.
+## Sito pubblico
 
----
+- Il posizionamento corrente e definito in `SITE_REPOSITIONING.md`.
+- Non reintrodurre claim H24, pronto intervento o prezzi standard.
+- Le CTA primarie sono telefono e WhatsApp.
+- Home e Privacy sono le sole pagine nella sitemap.
+- Le vecchie route rimangono redirect permanenti, non pagine duplicate.
+- Mantenere leggibilita e funzionamento da 320 px in su.
 
-## 2. Design Principles "Trust & Clarity"
+## Supabase
 
-L'interfaccia deve ispirare fiducia e professionalità.
-*   **Colori:** Dominanza di bianchi (`slate-50`), accenti blu affidabili (`blue-600`) e arancione per urgenze (`orange-600`).
-*   **Radius:** Generoso (`rounded-xl`). Design "chunky" e amichevole.
-*   **Feedback:** Ogni azione (click, invio) deve avere un feedback visivo immediato (loading state, toast).
-*   **Glassmorphism:** Consentito solo su Landing Page e Login. VIETATO nella Chat (leggibilità prioritaria).
+Usare il client appropriato:
 
----
+```typescript
+// Server Components, route e Server Actions: rispetta RLS.
+import { createServerClient } from "@/lib/supabase-server";
 
-## 3. Generative UI Pattern
+// Solo amministrazione, cron e operazioni di sistema: bypassa RLS.
+import { createAdminClient } from "@/lib/supabase-server";
 
-L'AI non risponde con blocchi di testo markdown libero. L'AI restituisce JSON strutturati che il frontend renderizza come Componenti React interattivi.
-
-**Tipi di Risposta Ammessi:**
-*   `text`: Messaggio semplice.
-*   `form`: Input strutturato (es. richiesta indirizzo).
-*   `recap`: Card riepilogativa dei dati raccolti.
-*   `booking_summary`: Preventivo finale con bottoni (Interattivo).
-
----
-
-## 4. Security & Privacy
-
-*   **Auth:** Supabase Auth è l'unica fonte di verità. Mai implementare sistemi di login custom.
-*   **Server Actions:**
-    *   Usa `createAdminClient()` (Service Role) SOLO per operazioni amministrative (bottoni admin, cron jobs).
-    *   Usa `createClient()` (User Token) per tutto il resto per rispettare le policy RLS.
-*   **Sensitive Data:** Indirizzi e telefoni dei clienti non devono mai apparire nel frontend pubblico o nei canali Telegram aperti.
-*   **Environment:** Mai committare `.env`.
-
----
-
-## 5. File Structure Convention
-
+// Client Components.
+import { createBrowserClient } from "@/lib/supabase-browser";
 ```
-/app
-  /admin        # Area protetta (Role Check obbligatorio)
-  /chat         # Public Area
-  /dashboard    # Private User Area
-  /api          # Route Handlers (Zod validated)
-/components
-  /ui           # Shadcn (Atomic)
-  /feature      # Feature specific (es. /chat, /admin)
-/lib
-  /supabase     # Clients & Helpers
-  /utils        # Pure functions
+
+`createAdminClient()` non deve essere usato in funzionalita pubbliche.
+
+## Sicurezza
+
+- Mai committare `.env`, token o service-role key.
+- Tutti gli input API devono essere validati.
+- Conservare RLS e controlli ruolo anche quando esiste un controllo UI.
+- Non raccogliere dati personali prima del consenso previsto dal flusso.
+- Modifiche a CSP, auth, webhook o RLS richiedono penetration test.
+- Sentry non deve inviare PII e i replay devono mascherare i contenuti.
+- Le source map vengono caricate soltanto dalla CI autorizzata.
+
+## Qualita
+
+Prima del deploy:
+
+```bash
+npm run audit
+npm test -- --run
+npm run build
+npm run security:test
+```
+
+Per modifiche AI eseguire anche le suite AI. Un test legacy non allineato va
+aggiornato o tracciato: non deve essere ignorato ne presentato come superato.
+
+## Struttura
+
+```text
+app/          route pubbliche, private e API
+components/   UI e componenti per feature
+lib/          client, validazione e logica condivisa
+scripts/      audit, test e preparazione standalone
+docs/         documentazione canonica
+supabase/     migrazioni e documentazione database
 ```

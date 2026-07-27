@@ -1,5 +1,8 @@
 # Server Component Migration - Landing Page
 
+> Documento storico relativo alla landing precedente al riposizionamento.
+> Verificare sempre `app/page.tsx` e i componenti correnti.
+
 **Date:** 2026-02-06
 **Status:** ✅ Complete
 **Impact:** High - Major performance improvement

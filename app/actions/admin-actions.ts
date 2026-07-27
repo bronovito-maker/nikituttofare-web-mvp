@@ -109,7 +109,7 @@ export async function registerTechnician(formData: FormData) {
     // Return generated password so admin can communicate it to technician
     return { success: true, password, email }
   } catch (error) {
-    if (error instanceof ZodError) return { error: error.errors[0].message }
+    if (error instanceof ZodError) return { error: error.issues[0].message }
     console.error(error)
     return { error: 'Errore durante la registrazione' }
   }
@@ -210,7 +210,7 @@ export async function toggleTechnicianStatus(technicianIdIn: string, isActiveIn:
     revalidatePath('/admin/technicians')
     return { success: true, message: `Stato tecnico aggiornato: ${isActive ? 'Attivo' : 'Disattivato'}` }
   } catch (error) {
-    if (error instanceof ZodError) return { success: false, message: error.errors[0].message }
+    if (error instanceof ZodError) return { success: false, message: error.issues[0].message }
     console.error(error)
     return { success: false, message: 'Errore generico' }
   }
@@ -261,7 +261,7 @@ export async function deleteTechnician(technicianIdIn: string) {
     revalidatePath('/admin/technicians')
     return { success: true, message: 'Tecnico eliminato definitivamente.' }
   } catch (error) {
-    if (error instanceof ZodError) return { success: false, message: error.errors[0].message }
+    if (error instanceof ZodError) return { success: false, message: error.issues[0].message }
     console.error(error)
     return { success: false, message: 'Errore durante l\'eliminazione' }
   }

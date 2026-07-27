@@ -1,5 +1,7 @@
 # Implementation Summary - Review System & Rate Limiting
 
+> Riepilogo storico di una fase applicativa. Consultare `docs/README.md` per le fonti correnti.
+
 ## ✅ Completed Tasks
 
 ### 1. Database Migration

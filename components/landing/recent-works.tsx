@@ -2,33 +2,30 @@
 
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
-import { CheckCircle2, Home, MapPin, Settings, Zap } from 'lucide-react';
+import { CheckCircle2, Blocks, Paintbrush, Grid2x2Check, MessageCircle } from 'lucide-react';
+import { WHATSAPP_LINK } from '@/lib/constants';
 
 const RECENT_WORKS = [
     {
-        client: "Giulia",
         location: "Rimini",
-        title: "Sostituzione Sanitario Critico",
-        description: "Intervento d'urgenza per un vaso WC bloccato da incrostazioni calcaree stratificate. Sostituzione completa del sanitario e ripristino scarico. Risultato: bagno come nuovo e massima igiene garantita.",
-        badge: "Idraulica Verificata 💧",
-        icon: <Home className="w-5 h-5" />,
+        title: "Ribassamento in cartongesso con faretti",
+        description: "Realizzazione e finitura di un ribassamento in cartongesso con predisposizione dei punti luce, rasatura, carteggiatura e tinteggiatura finale.",
+        badge: "Cartongesso e finiture",
+        icon: <Blocks className="w-5 h-5" />,
     },
     {
-        client: "Francesco",
         location: "Riccione",
-        title: "Manutenzione Elettrica e Infissi",
-        description: "Intervento combinato: installazione presa in sicurezza in bagno, ripristino punto luce sul balcone e livellatura micrometrica delle porte interne che avevano ceduto nel tempo. Francesco ora chiude le porte con un dito!",
-        badge: "Multitasking Pro ⚡🚪",
-        icon: <Zap className="w-5 h-5" />,
+        title: "Ripristino pareti e finiture",
+        description: "Chiusura di fori, ricostruzione delle superfici, preparazione con fissativo e tinteggiatura coordinata dell'ambiente per un risultato uniforme.",
+        badge: "Muratura e tinteggiatura",
+        icon: <Paintbrush className="w-5 h-5" />,
     },
     {
-        client: "Federico",
-        location: "San Marino",
-        title: "Riparazioni Meccaniche e Cucina",
-        description: "Sistemazione anta cucina fuori asse, riparazione cerniere lavastoviglie e livellamento del cancelletto esterno che non agganciava più la serratura. Piccoli problemi risolti definitivamente in un unico pomeriggio.",
-        badge: "Riparazione & Falegnameria 🛠️",
-        icon: <Settings className="w-5 h-5" />,
+        location: "Cattolica",
+        title: "Zoccolo piastrellato in locale tecnico",
+        description: "Preparazione del supporto, posa delle piastrelle, fugatura e finitura dei raccordi per completare il locale in modo pulito e durevole.",
+        badge: "Posa piastrelle",
+        icon: <Grid2x2Check className="w-5 h-5" />,
     }
 ];
 
@@ -42,12 +39,12 @@ export function RecentWorks() {
                             Ultimi lavori eseguiti a Rimini e dintorni
                         </h2>
                         <p className="text-muted-foreground text-lg">
-                            Trasparenza e precisione in ogni intervento. Ecco cosa ho risolto recentemente.
+                            Interventi di modifica, ripristino e finitura seguiti personalmente dall&apos;inizio alla consegna.
                         </p>
                     </div>
                     <div className="flex justify-center md:justify-end">
                         <Badge variant="outline" className="bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-800 py-1.5 px-4 rounded-full font-bold text-sm">
-                            Aggiornato ORA
+                            Lavori recenti
                         </Badge>
                     </div>
                 </div>
@@ -74,25 +71,22 @@ export function RecentWorks() {
 
                             <div className="mt-8 pt-6 border-t border-border/50 flex items-center justify-between">
                                 <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">
-                                    NIKI TUTTOFARE • {work.location} • 2026
+                                    NIKI TUTTOFARE • {work.location}
                                 </span>
-                                <div className="flex -space-x-2">
-                                    {[1, 2, 3].map(i => (
-                                        <div key={i} className="w-6 h-6 rounded-full border-2 border-background bg-slate-200 dark:bg-slate-800" />
-                                    ))}
-                                </div>
                             </div>
                         </Card>
                     ))}
                 </div>
                 <div className="mt-16 text-center">
-                    <Link
-                        href="/chat"
+                    <a
+                        href={`${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20ho%20un%20lavoro%20simile.%20Ti%20invio%20foto%20e%20misure.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white rounded-full font-bold text-lg shadow-xl shadow-orange-500/20 transition-all hover:scale-105 active:scale-95 group"
                     >
-                        Vuoi un risultato così a casa tua? Contattami!
-                        <Zap className="w-5 h-5 fill-current group-hover:animate-pulse" />
-                    </Link>
+                        Hai un lavoro simile? Invia foto e misure
+                        <MessageCircle className="w-5 h-5" />
+                    </a>
                 </div>
             </div>
         </section>

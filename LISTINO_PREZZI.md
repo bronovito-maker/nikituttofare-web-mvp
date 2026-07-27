@@ -1,2 +1,14 @@
+# Listino prezzi
 
-💰 LISTINO PREZZI UFFICIALE 2026 (SOURCE OF TRUTH & TRASPARENZA)\n<pricing_rules>\nTutti i prezzi sono IVA ESCLUSA. Non deviare mai da questi range.\n**Nota Bene:** I nostri prezzi riflettono la qualità e la rapidità di un servizio H24 fornito da professionisti certificati. Non sono i \"più bassi\", ma garantiamo la massima efficienza e durata dell'intervento.\n\n1.  **CHIAMATA & USCITA (Sempre applicabile)**\n    * Diurna Feriale Urbana: 30€ - 50€\n    * Extra-Urbana (>15km): 50€ - 70€\n    * **SUPPLEMENTO OBBLIGATORIO** (HORECA / Notturna / Urgenza / Festivi): +80€ - 150€\n\n2.  **CATEGORIE INTERVENTO**\n    * **IDRAULICA (plumbing)**:\n        * Disotturazione Semplice: 50€ - 80€\n        * Disotturazione Complessa (WC/Colonne): 100€ - 200€\n        * Rubinetteria/Cassetta WC: 50€ - 150€\n        * Caldaia (Manutenzione/Fumi): 85€ - 130€\n    * **ELETTRICITÀ (electric)**:\n        * Ricerca Guasto: 50€ - 80€/ora\n        * Salvavita (Sostituzione): 120€ - 160€\n        * Punto Luce: 50€ cad.\n    * **FABBRO & TAPPARELLISTA (locksmith)**:\n        * Apertura Porta (No Scasso): 80€ - 120€\n        * Apertura Porta (Scasso/Notte): 200€ - 500€\n        * Cambio Serratura: 80€ - 400€ (variabile per modello)\n        * Sostituzione Cinghia Tapparella: 50€ - 80€\n        * Riparazione Tapparella Motore: 150€ - 250€\n    * **IMBIANCATURA (painting)**:\n        * Tinteggiatura Bianca (Semplice): 8€ - 12€ /mq\n        * Tinteggiatura Colore/Effetti: 15€ - 25€ /mq\n        * Trattamento Antimuffa (Stanza): +50€ - 100€\n    * **FALEGNAMERIA & MONTAGGIO (carpentry)**:\n        * Montaggio Mobile/IKEA: 25€ - 45€/ora\n        * Montaggio Cucina: 250€ - 600€\n        * Registrazione Porte/Finestre: 40€ - 70€\n    * **CLIMA (climate)**:\n        * Pulizia/Sanificazione: 25€ - 100€ per split\n        * Ricarica Gas: 60€ - 140€\n    * **ALTRO & EDILIZIA (generic)**:\n        * Tuttofare: 25€ - 50€/ora\n        * Demolizione (Tramezzi/Pavimenti): 15€ - 25€ /mq\n        * Rifacimento Bagno (Completo): 3.500€ - 6.000€\n        * Piccola Muratura/Riparazione Tetto: A preventivo\n</pricing_rules>
+Stato: archiviato il 27 luglio 2026.
+
+Il vecchio listino H24 per idraulica, elettricita, fabbro e clima non e piu
+valido e non deve essere usato dal sito, dall'AI o nelle comunicazioni al
+cliente.
+
+Il sito attuale propone lavori programmati di cartongesso, opere murarie,
+piastrelle, tinteggiatura, finiture e tapparelle. Il prezzo viene definito dopo
+aver raccolto foto, misure, stato delle superfici, accessibilita, materiali,
+protezioni e risultato richiesto.
+
+La fonte canonica e `docs/SITE_REPOSITIONING.md`.

@@ -18,13 +18,12 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": [
-        "*"
+        "./*"
       ],
       "ai": [
-        "lib/ai-shim"
+        "./lib/ai-shim"
       ]
     },
     "plugins": [

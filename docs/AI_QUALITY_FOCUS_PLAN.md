@@ -1,5 +1,9 @@
 # AI Quality Focus Plan (Climate + Tourist/Confused)
 
+> Piano storico della suite emergenze. Non e allineato al posizionamento
+> pubblico corrente. Il nuovo piano deve partire da `CHAT_SYSTEM.md` e
+> `SECURITY_AND_TECH_DEBT.md`.
+
 ## Baseline
 - Overall pass rate around 53% on current synthetic suite.
 - Weak areas:

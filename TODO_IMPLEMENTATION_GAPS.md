@@ -1,5 +1,7 @@
 # 📋 TODO: Cosa Manca da Implementare
 
+> Elenco storico. Il debito corrente e tracciato in `docs/SECURITY_AND_TECH_DEBT.md`.
+
 **Data:** 2025-02-07
 **Status:** Analisi gap funzionali
 

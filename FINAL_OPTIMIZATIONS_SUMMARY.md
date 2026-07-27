@@ -1,5 +1,7 @@
 # Final Optimizations Summary - Phase 2
 
+> Report storico. Per lo stato verificato corrente consultare `PRE_DEPLOY_AUDIT_REPORT.md`.
+
 **Date:** 2026-02-06
 **Completed Tasks:** 3 additional optimizations
 

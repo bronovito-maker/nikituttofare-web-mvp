@@ -8,7 +8,7 @@ const postMessageSchema = z.object({
   role: z.enum(['user', 'assistant', 'system']),
   content: z.string().min(1),
   imageUrl: z.string().url().optional().nullable(),
-  metaData: z.record(z.unknown()).optional().nullable(),
+  metaData: z.record(z.string(), z.unknown()).optional().nullable(),
   chatSessionId: z.string().optional(),
 });
 

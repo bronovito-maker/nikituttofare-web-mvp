@@ -1,5 +1,7 @@
 # 🔗 Sistema di Abbinamento Chat-Utente
 
+> Documento relativo al sistema ticket/chat legacy, non al percorso pubblico corrente.
+
 **Domanda:** Come vengono abbinate le chat agli utenti? Usiamo ID univoco, email, o altro?
 
 **Risposta:** Il sistema usa un **approccio a due fasi** che combina `chat_session_id` (anonimo) e `user_id` (autenticato).

@@ -1,119 +1,105 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { MessageCircle, Star, Zap, ShieldCheck, Sparkles } from 'lucide-react';
-import { BlurText } from '@/components/react-bits/BlurText';
+import Link from 'next/link';
+import { ArrowDown, Check, MessageCircle, Phone } from 'lucide-react';
+import { GENERAL_PHONE, GENERAL_PHONE_LINK, WHATSAPP_LINK } from '@/lib/constants';
 
-interface HeroContentProps {
-  cityName?: string;
-  serviceName?: string;
-}
+const WHATSAPP_REQUEST = `${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20avrei%20bisogno%20di%20un%20lavoro%20a%20%5BCOMUNE%5D.%20Si%20tratta%20di%3A%20%5BBREVE%20DESCRIZIONE%5D.%20Ti%20invio%20alcune%20foto.`;
 
-export function HeroContent({ cityName, serviceName }: HeroContentProps) {
-  // Simplified Content (Residential by default)
-  const headline = serviceName && cityName
-    ? `Riparazioni e Manutenzione ${serviceName} a ${cityName}`
-    : "Riparazioni e Manutenzione a Rimini e Riccione";
+const BENEFITS = [
+  'Preventivo chiaro',
+  'Lavoro seguito personalmente',
+  'Protezione e pulizia degli ambienti',
+];
 
-  const bullets = [
-    { icon: <Zap className="h-5 w-5 text-orange-500" />, text: "Riparazioni Rapide" },
-    { icon: <ShieldCheck className="h-5 w-5 text-blue-500" />, text: "Prezzi Trasparenti" },
-    { icon: <Sparkles className="h-5 w-5 text-emerald-500" />, text: "Pulizia Garantita" },
-  ];
-
+export function HeroContent() {
   return (
-    <div className="flex flex-col items-center lg:items-start lg:grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-16">
-      {/* Left Column: Text & CTAs */}
-      <div className="w-full text-center lg:text-left space-y-8">
-        <div className="space-y-6">
-          <BlurText
-            text={headline}
-            as="h1"
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tighter text-foreground leading-[1.1] text-balance"
-            delay={0.05}
-          />
+    <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="space-y-7 text-center lg:text-left">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-orange-700">
+          NikiTuttoFare · Riccione, Rimini e dintorni
+        </p>
 
-          {/* Scan-friendly Bullet Points */}
-          <div className="flex flex-col sm:flex-row lg:flex-row gap-3 sm:gap-6 justify-center lg:justify-start">
-            {bullets.map((bullet, idx) => (
-              <div key={idx} className="flex items-center gap-3 justify-center lg:justify-start group">
-                <div className="p-1.5 rounded-lg bg-secondary/50 group-hover:bg-secondary transition-colors">
-                  {bullet.icon}
-                </div>
-                <span className="text-base font-bold text-foreground/90 tracking-tight whitespace-nowrap">
-                  {bullet.text}
-                </span>
-              </div>
-            ))}
-          </div>
+        <div className="space-y-5">
+          <h1 className="text-balance text-4xl font-black leading-[1.04] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-7xl dark:text-white">
+            Cartongesso, opere murarie e finiture per interni
+          </h1>
+          <p className="text-2xl font-bold leading-tight text-blue-800 dark:text-blue-300">
+            Modifico, ripristino e completo i tuoi ambienti.
+          </p>
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600 lg:mx-0 dark:text-slate-300">
+            Realizzo interventi di cartongesso, opere murarie, tracce, posa di piastrelle,
+            tinteggiatura e automazione tapparelle. Seguo personalmente il lavoro, dal
+            sopralluogo alla finitura finale.
+          </p>
         </div>
 
-        {/* Primary Action Row */}
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <Button
-              asChild
-              className="h-16 px-8 text-xl rounded-2xl font-black shadow-xl bg-[#25D366] hover:bg-[#20ba59] text-white shadow-green-500/20 hover:scale-[1.03] active:scale-95 transition-all border-none"
-            >
-              <a
-                href="https://wa.me/393461027447?text=Ciao%20Niki%2C%20ho%20bisogno%20del%20tuo%20aiuto"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center"
-              >
-                <MessageCircle className="mr-2 h-6 w-6" />
-                WhatsApp
-              </a>
-            </Button>
-
-            <Button
-              asChild
-              className="h-16 px-8 text-xl rounded-2xl font-black shadow-xl bg-orange-500 hover:bg-orange-600 text-white shadow-orange-500/20 hover:scale-[1.03] active:scale-95 transition-all border-none"
-            >
-              <Link href="/chat" className="flex items-center">
-                <Zap className="mr-2 h-6 w-6 fill-current" />
-                Parla con Niki
-              </Link>
-            </Button>
-          </div>
-
-          {/* Trust Row */}
-          <div className="flex items-center gap-2 justify-center lg:justify-start text-sm font-bold text-muted-foreground/60 uppercase tracking-widest pt-4">
-            <span>Recensioni Google</span>
-            <div className="flex text-orange-500/80">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="h-3.5 w-3.5 fill-current" />
-              ))}
-            </div>
-          </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:max-w-xl">
+          <a
+            href={GENERAL_PHONE_LINK}
+            className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-blue-700 px-6 text-xl font-black text-white shadow-xl shadow-blue-900/20 transition-transform hover:-translate-y-0.5 hover:bg-blue-800"
+          >
+            <Phone className="h-6 w-6" />
+            Chiama Niki
+          </a>
+          <a
+            href={WHATSAPP_REQUEST}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 text-lg font-black text-slate-950 shadow-xl shadow-emerald-900/10 transition-transform hover:-translate-y-0.5 hover:bg-[#20bd5c]"
+          >
+            <MessageCircle className="h-6 w-6" />
+            Scrivimi su WhatsApp
+          </a>
         </div>
+
+        <div className="space-y-4">
+          <Link
+            href="/#works"
+            className="inline-flex items-center gap-2 font-bold text-slate-600 underline decoration-orange-500 decoration-2 underline-offset-4 hover:text-orange-700 dark:text-slate-300"
+          >
+            Guarda i lavori realizzati
+            <ArrowDown className="h-4 w-4" />
+          </Link>
+          <p className="text-sm font-semibold text-slate-500">
+            Telefono: <a className="text-slate-900 hover:text-blue-700 dark:text-white" href={GENERAL_PHONE_LINK}>+39 {GENERAL_PHONE}</a>
+          </p>
+        </div>
+
+        <ul className="flex flex-col justify-center gap-3 pt-2 sm:flex-row sm:flex-wrap lg:justify-start">
+          {BENEFITS.map((benefit) => (
+            <li key={benefit} className="flex items-center justify-center gap-2 text-sm font-bold text-slate-700 lg:justify-start dark:text-slate-200">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-orange-700 dark:bg-orange-950">
+                <Check className="h-4 w-4" />
+              </span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Right Column: Hero Image */}
-      <div className="w-full flex justify-center lg:justify-end lg:items-center mt-8 lg:mt-0">
-        <div className="relative group w-full max-w-[400px] lg:max-w-[500px] aspect-[4/3] sm:aspect-video lg:aspect-square">
-          {/* Main Photo Container */}
-          <div className="absolute inset-0 rounded-[2rem] overflow-hidden bg-slate-100 dark:bg-slate-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] border-4 border-white dark:border-slate-800 z-10">
-            <Image
-              src="/Gemini_Generated_Image_pezbepezbepezbep.png"
-              alt="Nikita Bronovs - NikiTuttoFare"
-              fill
-              className="object-cover object-center group-hover:scale-105 transition-all duration-700"
-              priority
-            />
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-          </div>
-
-          {/* Decorative Back Elements */}
-          <div className="absolute inset-2 bg-blue-600/10 rounded-[2.2rem] -rotate-2 group-hover:-rotate-3 transition-transform duration-500" />
-
-          {/* Dynamic Badge Status */}
-          <div className="absolute -top-3 -right-3 z-20 px-4 py-2 bg-emerald-500 text-white text-[10px] sm:text-xs font-black rounded-full border-2 border-background shadow-lg flex items-center gap-2 ring-4 ring-emerald-500/10 whitespace-nowrap">
-            <span className="block w-2 h-2 bg-white rounded-full animate-pulse" />
-            OPERATIVO OGGI SU RIMINI E DINTORNI
+      <div className="relative mx-auto w-full max-w-lg">
+        <div className="absolute -inset-5 -rotate-2 rounded-[2.5rem] bg-[linear-gradient(135deg,#f5a524_0%,#f8d27a_45%,#1554a3_45%,#0d3570_100%)] opacity-90" />
+        <div className="relative overflow-hidden rounded-[2rem] border-8 border-white bg-slate-900 shadow-2xl dark:border-slate-800">
+          <div className="grid min-h-[430px] grid-rows-[1fr_auto]">
+            <div className="relative">
+              <Image
+                src="/team-photo.png"
+                alt="Nikita, referente di NikiTuttoFare"
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+            </div>
+            <div className="bg-slate-950 p-6 text-white">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-400">Contatto diretto</p>
+              <p className="mt-2 text-2xl font-black">Parli con chi esegue il lavoro.</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                Dalla prima telefonata alla consegna hai un solo referente.
+              </p>
+            </div>
           </div>
         </div>
       </div>

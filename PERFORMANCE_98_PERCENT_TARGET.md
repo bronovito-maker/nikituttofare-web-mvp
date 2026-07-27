@@ -1,5 +1,7 @@
 # Performance Optimizations - Target 98%
 
+> Piano storico. Non costituisce una misurazione della build corrente.
+
 **Date:** 2026-02-06
 **Baseline:** 89% (TBT 430ms)
 **After First Wave:** 96% (TBT ~80ms)

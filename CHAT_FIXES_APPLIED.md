@@ -1,5 +1,7 @@
 # ✅ Fix Applicati al Sistema Chat
 
+> Documento relativo alla chat legacy, rimossa dal percorso pubblico corrente.
+
 **Data:** 2025-02-07
 **Obiettivo:** Risolvere problemi di persistenza chat e preparare implementazione storico conversazioni
 

@@ -32,112 +32,76 @@ export const SEO_CITIES: City[] = [
 // Phase 1: Core Services
 export const SEO_SERVICES: Service[] = [
     {
-        name: 'Idraulico',
-        slug: 'idraulico',
+        name: 'Cartongesso e controsoffitti',
+        slug: 'cartongesso',
         priority: 0.9,
-        examples: 'Sostituzione rubinetti, perdite scarichi, silicone doccia.',
+        examples: 'Controsoffitti, velette, chiusure, pareti, nicchie e ripristini. Soluzioni su misura con stuccatura, rasatura e tinteggiatura finale.',
         variants: [
-            'Dalla perdita improvvisa al cambio della rubinetteria per dare un nuovo volto al bagno: intervengo con precisione e pulizia.',
-            'Curo ogni dettaglio del tuo impianto: risolvo perdite, scarichi intasati e mi occupo della manutenzione che gli altri trascurano.',
-            'Nessun lavoro è troppo piccolo. Sono a tua disposizione per quei lavoretti idraulici che richiedono tempo e passione.'
+            'Soluzioni su misura per modificare gli spazi e integrare predisposizioni già realizzate da professionisti abilitati.',
+            'Mi occupo di chiusure, velette, nicchie e finiture complete con stuccatura, rasatura e tinteggiatura finale.',
+            'Ogni lavorazione viene studiata per adattarsi a misure, volumi e risultato estetico richiesto.'
         ],
-        schemaType: 'PlumbingService'
+        schemaType: 'Service'
     },
     {
-        name: 'Elettricista',
-        slug: 'elettricista',
+        name: 'Opere murarie e ripristini',
+        slug: 'muratura',
         priority: 0.9,
-        examples: 'Cambio prese, installazione luci smart, quadri elettrici.',
+        examples: 'Apertura e ripristino di tracce, chiusura di fori, ricostruzione di spigoli, sistemazione di intonaci e opere murarie di completamento.',
         variants: [
-            'Metto in sicurezza ogni punto luce e mi occupo della manutenzione elettrica con la cura di chi vuole una casa funzionale.',
-            'Dalle emergenze ai piccoli interventi di domotica: curo l&apos;elettricità di casa tua con disponibilità e trasparenza.',
-            'Hai una presa che non va o vuoi cambiare i lampadari? Mi occupo di quei lavori elettrici che gli altri considerano minori.'
+            'Apro e chiudo tracce, ricostruisco superfici e preparo le basi corrette per le finiture.',
+            'Intervengo su demolizioni localizzate, ripristino di intonaci e sistemazione di spigoli e passaggi.',
+            'Il lavoro viene organizzato per consegnare un risultato ordinato e pronto per le fasi successive.'
         ],
-        schemaType: 'Electrician'
+        schemaType: 'Service'
     },
     {
-        name: 'Fabbro',
-        slug: 'fabbro',
+        name: 'Posa piastrelle e rivestimenti',
+        slug: 'piastrelle',
         priority: 0.8,
-        examples: 'Serrature bloccate, apertura porte, installazione defender.',
+        examples: 'Posa su superfici contenute, locali tecnici, paraschizzi, zoccoli e ripristini localizzati, con taglio, fugatura e sigillatura.',
         variants: [
-            'Garantisco la tua sicurezza con l&apos;installazione di defender e cilindri europei, curando ogni serratura come fosse la mia.',
-            'Sblocco porte e riparo serrature con precisione artigianale. La cura degli infissi è la mia priorità.',
-            'Disponibile per la regolazione di cardini e chiusure: quei piccoli aggiustamenti che rendono la casa sicura e silenziosa.'
+            'Posa, taglio, fugatura e sigillatura finale su superfici contenute e lavorazioni localizzate.',
+            'Ideale per completare locali tecnici, zoccoli, rivestimenti cucina e piccoli ripristini coordinati.',
+            'Valuto ogni supporto per garantire planarità, raccordi puliti e finitura coerente con l’ambiente.'
         ],
-        schemaType: 'Locksmith'
+        schemaType: 'Service'
     },
     {
-        name: 'Tapparellista',
-        slug: 'tapparellista',
+        name: 'Tinteggiatura e finiture',
+        slug: 'tinteggiatura',
         priority: 0.7,
-        examples: 'Cinghie rotte, rulli bloccati, motorizzazioni.',
+        examples: 'Preparazione delle superfici, protezione degli ambienti, fissativo, tinteggiatura e ritocchi finali come completamento del lavoro.',
         variants: [
-            'Rimetto a nuovo le tue tapparelle con cinghie e rulli di qualità. Cura e velocità per il tuo comfort quotidiano.',
-            'Motorizzazione e manutenzione: rendo i tuoi avvolgibili silenziosi e facili da usare con interventi curati nel dettaglio.',
-            'Mi occupo della piccola manutenzione su ogni tipo di infisso. Se gli altri non hanno tempo per una cinghia, io ci sono.'
+            'Completo cartongesso e muratura con preparazione delle superfici, stuccatura e tinteggiatura coordinata.',
+            'Organizzo protezioni, carteggiatura e ritocchi per consegnare un ambiente uniforme e ordinato.',
+            'La tinteggiatura viene proposta soprattutto come parte di un intervento completo.'
         ],
-        schemaType: 'HandymanService'
+        schemaType: 'Service'
     },
     {
-        name: 'Montaggio',
-        slug: 'montaggio',
+        name: 'Automazione e manutenzione tapparelle',
+        slug: 'tapparelle',
         priority: 0.8,
-        examples: 'Mobili IKEA, scaffalature, montaggio cucine, pensili.',
+        examples: 'Motorizzazione, sostituzione motori, adattamento del rullo, componenti meccanici e regolazione dei finecorsa. Le eventuali modifiche all’impianto elettrico e le lavorazioni soggette a certificazione vengono affidate a un professionista abilitato.',
         variants: [
-            'Monto i tuoi mobili con la cura di chi ama il legno e il lavoro ben fatto. Precisione millimetrica garantita.',
-            'Dalla piccola mensola alla cucina completa: assemblo ogni pezzo con attenzione, assicurando stabilità e pulizia.',
-            'Hai comprato un mobile e non hai tempo di montarlo? Lo faccio io per te, curando ogni vite e ogni allineamento.'
+            'Motorizzo tapparelle esistenti e ripristino scorrimento, meccanica e regolazioni.',
+            'Quando servono lavorazioni soggette a certificazione elettrica, vengono affidate a un professionista abilitato.',
+            'Ogni intervento viene valutato in base a accessibilità, componenti e adattamenti necessari.'
         ],
-        schemaType: 'HandymanService'
+        schemaType: 'Service'
     },
     {
-        name: 'Condizionamento',
-        slug: 'condizionamento',
+        name: 'Manutenzioni programmate',
+        slug: 'manutenzioni',
         priority: 0.8,
-        examples: 'Ricarica gas, pulizia filtri, installazione split.',
+        examples: 'Interventi coordinati per appartamenti, seconde case, piccoli locali e strutture ricettive, raggruppati in un’unica uscita programmata.',
         variants: [
-            'Curo il clima di casa tua con igienizzazzioni profonde e ricariche gas. Per un’aria sana e un comfort costante.',
-            'Manutenzione preventiva e riparazioni rapide su condizionatori: allungo la vita del tuo impianto con cura professionale.',
-            'Pulizia filtri e controllo fumi? Intervengo con piacere per quei lavori di routine che assicurano efficienza e risparmio.'
+            'Raggruppo più lavorazioni in un’unica uscita programmata per ottimizzare tempi e organizzazione.',
+            'Ideale per seconde case, ripristini dopo traslochi e completamento di lavori lasciati incompiuti.',
+            'Prima di fissare il sopralluogo raccolgo foto, misure e dettagli utili per impostare una proposta chiara.'
         ],
-        schemaType: 'HVACBusiness'
-    },
-    {
-        name: 'Caldaie',
-        slug: 'caldaie',
-        priority: 0.8,
-        examples: 'Manutenzione annuale, analisi fumi, riparazione guasti.',
-        variants: [
-            'Assistenza e cura per la tua caldaia: dalla riparazione urgente alla manutenzione che ne garantisce la sicurezza nel tempo.',
-            'Riduco i tuoi consumi ottimizzando la resa della caldaia con controlli meticolosi e pulizia bruciatori.',
-            'Pronto per le verifiche annuali o per risolvere quei piccoli rumori fastidiosi che gli altri ignorano.'
-        ],
-        schemaType: 'HVACBusiness'
-    },
-    {
-        name: 'Spurgo',
-        slug: 'spurgo',
-        priority: 0.7,
-        examples: 'Pulizia fosse biologiche, stasatura scarichi cucina.',
-        variants: [
-            'Risolvo allagamenti e staso scarichi con attrezzature moderne, garantendo una pulizia finale impeccabile della zona.',
-            'Prevenzione e cura degli scarichi: elimino cattivi odori e intoppi prima che diventino emergenze gravi.',
-            'Nessuno scarico è troppo piccolo per me. Curo l&apos;efficienza idrica di casa tua con interventi rapidi e discreti.'
-        ],
-        schemaType: 'SepticTankService'
-    },
-    {
-        name: 'Antennista',
-        slug: 'antennista',
-        priority: 0.6,
-        examples: 'Puntamento parabola, ricezione canali TV, impianti WiFi.',
-        variants: [
-            'Rifaccio il puntamento e curo la ricezione del segnale per farti godere i tuoi canali preferiti senza disturbi.',
-            'Configurazione smart TV e potenziamento segnale WiFi: curo la connessione di casa tua con precisione digitale.',
-            'Se la TV non si vede o il WiFi è lento, intervengo anche per le piccole regolazioni che fanno la differenza.'
-        ],
-        schemaType: 'HandymanService'
+        schemaType: 'Service'
     },
 ];
 

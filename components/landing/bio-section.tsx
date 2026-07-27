@@ -1,72 +1,57 @@
-'use client';
-
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { ArrowRight, Quote } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+
+const VALUES = [
+  ['Chiarezza', 'Spiego cosa verrà fatto, cosa è incluso e quali aspetti possono modificare il preventivo.'],
+  ['Cura', 'Proteggo gli ambienti e curo le finiture, perché il risultato finale conta.'],
+  ['Presenza diretta', 'Parli con la stessa persona che valuterà e realizzerà il lavoro.'],
+];
 
 export function BioSection() {
-    return (
-        <section className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
-            <div className="max-w-6xl mx-auto">
-                <div className="grid md:grid-cols-2 gap-16 items-center">
-                    {/* Visual Part */}
-                    <div className="relative group">
-                        <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl border border-border">
-                            <Image
-                                src="/team-photo.png"
-                                alt="Nikita Bronovs - NikiTuttoFare"
-                                fill
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            {/* Overlay info */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                            <div className="absolute bottom-10 left-10 text-white">
-                                <p className="text-2xl font-black">Nikita Bronovs</p>
-                                <p className="text-white/70">Il tuo tuttofare di fiducia</p>
-                            </div>
-                        </div>
-                        {/* Decorative elements */}
-                        <div className="absolute -top-6 -right-6 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl -z-10" />
-                        <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -z-10" />
-                    </div>
+  return (
+    <section className="overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.75fr_1.25fr] md:items-center">
+        <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] border-8 border-white bg-slate-900 shadow-2xl dark:border-slate-800">
+          <Image
+            src="/team-photo.png"
+            alt="Nikita, referente diretto di NikiTuttoFare"
+            fill
+            className="object-cover"
+          />
+        </div>
 
-                    {/* Content Part */}
-                    <div className="space-y-8">
-                        <div className="space-y-4">
-                            <div className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-bold tracking-widest uppercase text-xs">
-                                <span className="w-8 h-[2px] bg-orange-500"></span>
-                                <span>Chi Sono</span>
-                            </div>
-                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-tight">
-                                Dietro la tecnologia, <br />
-                                <span className="text-gradient">c&apos;è una promessa.</span>
-                            </h2>
-                        </div>
+        <div>
+          <p className="text-sm font-black uppercase tracking-[0.18em] text-orange-700">Chi sono</p>
+          <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-5xl">
+            Un referente diretto per i lavori di casa
+          </h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p>
+              Sono Nikita e con NikiTuttoFare seguo personalmente lavori di modifica,
+              ripristino e completamento degli ambienti. Mi occupo soprattutto di
+              cartongesso, opere murarie, tracce, posa di piastrelle, tinteggiatura e
+              automazione tapparelle.
+            </p>
+            <p>
+              Il contatto, il sopralluogo e l&apos;esecuzione vengono seguiti direttamente da
+              me. Quando una parte richiede abilitazioni specifiche, viene affidata a un
+              professionista abilitato, mantenendo chiari ruoli e responsabilità.
+            </p>
+          </div>
 
-                        <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                            <p>
-                                NikiTuttoFare nasce da una frustrazione personale: era il Ferragosto del 2022, casa allagata a Livorno e nessun aiuto disponibile. Lì ho capito che il mondo delle riparazioni domestiche doveva cambiare.
-                            </p>
-                            <p className="border-l-4 border-orange-500 pl-6 italic text-foreground/80 bg-orange-500/5 py-4 rounded-r-xl">
-                                &quot;Non voglio essere un semplice tecnico, ma la persona di cui ti fidi quando qualcosa non va in casa.&quot;
-                            </p>
-                            <p>
-                                Oggi porto in **Romagna** un servizio che unisce l&apos;onestà del tuttofare &quot;di una volta&quot; alla velocità del digitale. Trasparenza totale, pulizia maniacale e garanzia su ogni singolo intervento.
-                            </p>
-                        </div>
-
-                        <div className="pt-6">
-                            <Button asChild size="lg" className="rounded-full px-8 h-14 font-bold text-lg hover:scale-105 transition-all">
-                                <Link href="/about">
-                                    Leggi la mia storia completa
-                                    <ArrowRight className="ml-2 w-5 h-5" />
-                                </Link>
-                            </Button>
-                        </div>
-                    </div>
+          <div className="mt-8 grid gap-4">
+            {VALUES.map(([title, description]) => (
+              <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-blue-700" />
+                <div>
+                  <h3 className="font-black">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
                 </div>
-            </div>
-        </section>
-    );
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

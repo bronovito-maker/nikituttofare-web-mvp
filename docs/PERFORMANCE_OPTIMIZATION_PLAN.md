@@ -1,5 +1,8 @@
 # Performance Optimization Plan
 
+> Piano storico. Le configurazioni Sentry, Next.js e le metriche descritte
+> possono essere superate; usare `SECURITY_AND_TECH_DEBT.md` come stato corrente.
+
 **Generated:** 2026-02-06
 **Lighthouse Score:** 88/100 (Target: 95+)
 **Critical Issues:** TBT 460ms, TTI 6.1s, JS Execution 4.1s

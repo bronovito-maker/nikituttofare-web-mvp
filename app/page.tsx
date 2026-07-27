@@ -1,100 +1,56 @@
-import dynamic from 'next/dynamic';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { StickyActionNav } from '@/components/landing/sticky-action-nav';
 import { HeroContent } from '@/components/landing/hero-content';
+import { ServicesGrid } from '@/components/landing/services-grid';
 import { RecentWorks } from '@/components/landing/recent-works';
 import { BioSection } from '@/components/landing/bio-section';
 import { SmallJobsCallout } from '@/components/landing/small-jobs-callout';
-
-// Lazy load below-the-fold sections
-const UrgencyStats = dynamic(() => import('@/components/landing/urgency-stats').then(mod => ({ default: mod.UrgencyStats })), {
-  loading: () => <div className="min-h-[200px]" />
-});
-const UserSpecificSections = dynamic(() => import('@/components/landing/user-specific-sections').then(mod => ({ default: mod.UserSpecificSections })), {
-  loading: () => <div className="min-h-[400px]" />
-});
-const CommonFeatures = dynamic(() => import('@/components/landing/common-features').then(mod => ({ default: mod.CommonFeatures })), {
-  loading: () => <div className="min-h-[600px]" />
-});
-
-// Dynamic imports for below-the-fold components (non-critical)
-const HowItWorks = dynamic(() => import('@/components/landing/how-it-works').then(mod => mod.HowItWorks), {
-  loading: () => <div className="min-h-[500px]" />
-});
-const DirectContact = dynamic(() => import('@/components/landing/direct-contact').then(mod => mod.DirectContact), {
-  loading: () => <div className="min-h-[300px]" />
-});
-const TestimonialCarousel = dynamic(() => import('@/components/landing/testimonial-carousel').then(mod => mod.TestimonialCarousel), {
-  loading: () => <div className="min-h-[400px]" />
-});
-const WhyChooseUs = dynamic(() => import('@/components/landing/why-choose-us').then(mod => mod.WhyChooseUs), {
-  loading: () => <div className="min-h-[600px]" />
-});
-const FAQSection = dynamic(() => import('@/components/landing/faq-section').then(mod => mod.FAQSection), {
-  loading: () => <div className="min-h-[600px]" />
-});
+import { WhyChooseUs } from '@/components/landing/why-choose-us';
+import { HowItWorks } from '@/components/landing/how-it-works';
+import { DirectContact } from '@/components/landing/direct-contact';
+import { SecondHomes, ServiceAreas, WorkEvaluation } from '@/components/landing/home-details';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground font-sans selection:bg-blue-100 dark:selection:bg-blue-900 pb-20 sm:pb-0">
-      {/* --- SITE HEADER --- */}
+    <div className="flex min-h-screen flex-col bg-[#fffdf8] pb-24 text-foreground sm:pb-0 dark:bg-background">
       <SiteHeader />
 
       <main className="flex-1">
-
-        {/* --- HERO SECTION --- */}
-        <section className="relative py-12 sm:py-20 lg:py-32 px-4 sm:px-6 overflow-hidden">
-          <div className="relative max-w-6xl mx-auto">
+        <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
+          <div className="absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(circle_at_15%_10%,rgba(245,165,36,0.18),transparent_38%),radial-gradient(circle_at_90%_20%,rgba(21,84,163,0.16),transparent_34%)]" />
+          <div className="mx-auto max-w-7xl">
             <HeroContent />
           </div>
         </section>
 
-        {/* --- REVIEWS (SOCIAL PROOF) --- */}
-        <div id="reviews">
-          <TestimonialCarousel />
+        <div id="services">
+          <ServicesGrid />
         </div>
 
-        {/* --- RECENT WORKS (AUTHORITY) --- */}
+        <SmallJobsCallout />
+
         <div id="works">
           <RecentWorks />
         </div>
 
-        {/* --- BIO SECTION (HUMAN CONNECTION) --- */}
+        <WorkEvaluation />
+        <WhyChooseUs />
+        <HowItWorks />
+
         <div id="about">
           <BioSection />
         </div>
 
-        {/* --- WHY CHOOSE US --- */}
-        <WhyChooseUs />
+        <SecondHomes />
+        <ServiceAreas />
 
-        {/* --- USER-SPECIFIC SECTIONS (Residential/Business) --- */}
-        <UserSpecificSections />
-
-        {/* --- HOW IT WORKS --- */}
-        <HowItWorks />
-
-        {/* --- URGENCY STATS --- */}
-        <UrgencyStats />
-
-        {/* --- FAQ --- */}
-        <FAQSection />
-
-        {/* --- SMALL JOBS CALLOUT --- */}
-        <SmallJobsCallout />
-
-        {/* --- DIRECT CONTACT --- */}
-        <DirectContact />
-
-        {/* --- COMMON FEATURES --- */}
-        <CommonFeatures />
-
+        <div id="contact">
+          <DirectContact />
+        </div>
       </main>
 
-      {/* --- MOBILE THUMB ZONE NAV --- */}
       <StickyActionNav />
-
-      {/* FOOTER PREMIUM */}
       <SiteFooter />
     </div>
   );

@@ -18,15 +18,20 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SEO_BASE_URL),
-  title: "NikiTuttoFare - Pronto Intervento H24 Rimini, Riccione e Misano",
-  description: "Il tuo tuttofare di fiducia a Rimini, Riccione e Misano Adriatico. Idraulici, Elettricisti e Fabbri esperti. Intervento garantito in 2 ore.",
-  keywords: ["tuttofare Rimini", "tuttofare Riccione", "pronto intervento", "idraulico Rimini", "elettricista Riccione", "fabbro Misano", "H24", "riparazioni casa"],
+  title: "Cartongesso e opere murarie a Riccione e Rimini | NikiTuttoFare",
+  description: "Cartongesso, controsoffitti, opere murarie, tracce, piastrelle, tinteggiatura e automazione tapparelle a Riccione, Rimini e dintorni. Chiama Niki o scrivi su WhatsApp.",
+  keywords: ["cartongessista Riccione", "cartongesso Rimini", "controsoffitto cartongesso Rimini", "opere murarie Riccione", "apertura tracce muro Rimini", "ripristino intonaco Riccione", "posa piastrelle Rimini", "piastrellista Riccione", "automazione tapparelle Riccione", "motorizzazione tapparelle Rimini", "manutenzione seconde case Riccione"],
   authors: [{ name: "NikiTuttoFare" }],
   openGraph: {
-    title: "NikiTuttoFare - Pronto Intervento H24",
-    description: "Manutenzione d'emergenza semplice e sicura. Preventivi AI, intervento in 60 minuti.",
+    title: "Cartongesso e opere murarie a Riccione e Rimini | NikiTuttoFare",
+    description: "Un unico referente per modificare, ripristinare e completare i tuoi ambienti con cartongesso, muratura e finiture.",
     type: "website",
     url: SEO_BASE_URL,
+  },
+  twitter: {
+    card: "summary",
+    title: "Cartongesso e opere murarie a Riccione e Rimini | NikiTuttoFare",
+    description: "Un unico referente per modificare, ripristinare e completare i tuoi ambienti.",
   },
   alternates: {
     canonical: SEO_BASE_URL,
@@ -59,11 +64,35 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "HomeAndConstructionBusiness"],
         "@id": `${SEO_BASE_URL}#organization`,
         name: ORGANIZATION_NAME,
         url: SEO_BASE_URL,
         logo: ORGANIZATION_LOGO_URL,
+        image: `${SEO_BASE_URL}/team-photo.png`,
+        description: "Cartongesso, opere murarie, ripristini, piastrelle, tinteggiatura, automazione tapparelle e manutenzioni programmate.",
+        telephone: "+393461027447",
+        areaServed: [
+          "Riccione",
+          "Rimini",
+          "Misano Adriatico",
+          "Coriano",
+          "Cattolica",
+        ],
+        makesOffer: [
+          "Cartongesso e controsoffitti",
+          "Opere murarie e ripristini",
+          "Posa piastrelle e rivestimenti",
+          "Tinteggiatura e finiture",
+          "Automazione e manutenzione tapparelle",
+          "Manutenzioni programmate",
+        ].map((serviceType) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            serviceType,
+          },
+        })),
         sameAs: ORGANIZATION_SAME_AS,
       },
       {

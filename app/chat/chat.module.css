@@ -1,4 +1,4 @@
-/* chat.module.css */
+@reference "../globals.css";
 
 .chatBubbleUser {
     @apply bg-gradient-to-br from-blue-600 to-blue-500 text-white;

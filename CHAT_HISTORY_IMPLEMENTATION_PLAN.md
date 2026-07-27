@@ -1,5 +1,7 @@
 # Piano Implementazione: Storico Conversazioni (Stile ChatGPT/Gemini)
 
+> Documento storico. Non descrive il sito pubblico corrente. Consultare `docs/README.md`.
+
 ## Obiettivo
 Creare un sistema di gestione conversazioni stile ChatGPT/Gemini per permettere ai clienti di:
 - Visualizzare tutte le chat passate

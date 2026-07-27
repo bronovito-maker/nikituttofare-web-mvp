@@ -10,7 +10,7 @@ export function SmallJobsCallout() {
             <div className="max-w-4xl mx-auto space-y-8">
                 <div className="text-center space-y-2">
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight">
-                        Assistenza per ogni necessità
+                        Un intervento completo, non una soluzione provvisoria
                     </h2>
                 </div>
                 <Card className="bg-slate-50 dark:bg-slate-900/50 border-orange-500/20 shadow-lg overflow-hidden relative group hover:border-orange-500/40 transition-all duration-500">
@@ -26,15 +26,15 @@ export function SmallJobsCallout() {
                             </div>
                             <div className="space-y-4">
                                 <h3 className="text-xl md:text-2xl font-black text-foreground leading-tight italic">
-                                    &quot;Ti hanno detto che il lavoro è troppo piccolo? Chiamami. Per me non esistono piccoli lavori, esistono solo clienti che hanno bisogno di una mano.&quot;
+                                    &quot;Valuto lavori programmati di modifica, ripristino e finitura. Prima di fissare il sopralluogo raccolgo foto, misure e informazioni utili per capire il lavoro, organizzare i materiali e preparare una proposta chiara.&quot;
                                 </h3>
                                 <div className="flex items-center justify-center md:justify-start gap-3">
                                     <div className="w-10 h-10 rounded-full border-2 border-orange-500/20 overflow-hidden relative">
                                         <Image src="/team-photo.png" alt="Niki" fill className="object-cover" />
                                     </div>
                                     <div>
-                                        <p className="text-sm font-bold text-foreground">Il Tuo Tuttofare Niki</p>
-                                        <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-black">Ci metto la faccia e il cuore</p>
+                                        <p className="text-sm font-bold text-foreground">NikiTuttoFare</p>
+                                        <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-black">Interventi programmati e finiture</p>
                                     </div>
                                 </div>
                             </div>

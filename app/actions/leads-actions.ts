@@ -95,7 +95,7 @@ export async function createLead(data: LeadFormData) {
     // Validate Data
     const result = createLeadSchema.safeParse(data);
     if (!result.success) {
-        return { error: result.error.errors[0].message };
+        return { error: result.error.issues[0].message };
     }
 
     const { name, city, address, type, phone, email, notes } = result.data;

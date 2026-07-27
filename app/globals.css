@@ -1,6 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@config "../tailwind.config.mjs";
+@import "tailwindcss";
+@import "tw-animate-css";
+@source inline("from-blue-600");
+@source inline("to-blue-500");
+@source inline("from-purple-600");
+@source inline("to-purple-500");
+@source inline("from-green-600");
+@source inline("to-green-500");
+@source inline("from-orange-600");
+@source inline("to-orange-500");
 
 /* ========================================
    NIKITUTTOFARE PREMIUM DESIGN SYSTEM

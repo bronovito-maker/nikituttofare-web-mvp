@@ -76,7 +76,7 @@ export default function SignOutPage() {
                             <span className="text-base sm:text-lg font-black tracking-tight text-foreground leading-none">
                                 Niki<span className="text-blue-600 dark:text-blue-400">Tuttofare</span>
                             </span>
-                            <span className="text-xs text-muted-foreground font-medium">Pronto Intervento H24</span>
+                            <span className="text-xs text-muted-foreground font-medium">Cartongesso, muratura e finiture</span>
                         </div>
                     </Link>
                 </div>

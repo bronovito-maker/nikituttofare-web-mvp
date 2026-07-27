@@ -159,7 +159,7 @@ export default function PrivacyPage() {
       {/* Footer */}
       <footer className="py-8 border-t border-slate-200 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center text-sm text-slate-500">
-          <p>© 2026 NikiTuttoFare - Pronto Intervento H24</p>
+          <p>© 2026 NikiTuttoFare</p>
           <div className="mt-2 space-x-4">
             <Link href="/" className="hover:text-slate-700">Home</Link>
             <Link href="/privacy" className="hover:text-slate-700">Privacy Policy</Link>

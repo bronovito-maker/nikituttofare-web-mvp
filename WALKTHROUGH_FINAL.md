@@ -1,5 +1,7 @@
 # FINAL HARDENING & BLOCKER REMOVAL
 
+> Report storico. Lo stato sicurezza corrente e in `docs/SECURITY_AND_TECH_DEBT.md`.
+
 This document summarizes the final fixes applied to make the application ready for the final Android APK build.
 
 ## Blocker Resolution
