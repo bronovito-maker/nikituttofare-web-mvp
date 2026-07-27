@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, Check, MessageCircle, Phone } from 'lucide-react';
 import { GENERAL_PHONE, GENERAL_PHONE_LINK, WHATSAPP_LINK } from '@/lib/constants';
+import posaCartongesso from '../../posa_cartongesso.jpeg';
 
 const WHATSAPP_REQUEST = `${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20avrei%20bisogno%20di%20un%20lavoro%20a%20%5BCOMUNE%5D.%20Si%20tratta%20di%3A%20%5BBREVE%20DESCRIZIONE%5D.%20Ti%20invio%20alcune%20foto.`;
 
@@ -80,13 +81,13 @@ export function HeroContent() {
       </div>
 
       <div className="relative mx-auto w-full max-w-lg">
-        <div className="absolute -inset-5 -rotate-2 rounded-[2.5rem] bg-[linear-gradient(135deg,#f5a524_0%,#f8d27a_45%,#1554a3_45%,#0d3570_100%)] opacity-90" />
+        <div className="absolute -inset-5 -rotate-2 rounded-[2.5rem] bg-[linear-gradient(135deg,#b91c1c_0%,#dc2626_30%,#f8fafc_30%,#f8fafc_48%,#2563a8_48%,#123b72_100%)] opacity-90" />
         <div className="relative overflow-hidden rounded-[2rem] border-8 border-white bg-slate-900 shadow-2xl dark:border-slate-800">
           <div className="grid min-h-[430px] grid-rows-[1fr_auto]">
             <div className="relative">
               <Image
-                src="/team-photo.png"
-                alt="Nikita, referente di NikiTuttoFare"
+                src={posaCartongesso}
+                alt="Posa di una struttura in cartongesso"
                 fill
                 className="object-cover"
                 priority

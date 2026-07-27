@@ -14,7 +14,7 @@ export function BioSection() {
         <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] border-8 border-white bg-slate-900 shadow-2xl dark:border-slate-800">
           <Image
             src="/team-photo.png"
-            alt="Nikita, referente diretto di NikiTuttoFare"
+            alt="Niki, referente diretto di NikiTuttoFare"
             fill
             className="object-cover"
           />
@@ -27,7 +27,7 @@ export function BioSection() {
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             <p>
-              Sono Nikita e con NikiTuttoFare seguo personalmente lavori di modifica,
+              Sono Niki e con NikiTuttoFare seguo personalmente lavori di modifica,
               ripristino e completamento degli ambienti. Mi occupo soprattutto di
               cartongesso, opere murarie, tracce, posa di piastrelle, tinteggiatura e
               automazione tapparelle.
