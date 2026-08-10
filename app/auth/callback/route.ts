@@ -46,7 +46,10 @@ async function createSupabaseClientWithCookies() {
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/chat'
+  const requestedNext = searchParams.get('next')
+  const next = requestedNext?.startsWith('/') && !requestedNext.startsWith('//')
+    ? requestedNext
+    : '/'
 
   if (code) {
     const supabase = await createSupabaseClientWithCookies()
@@ -59,5 +62,6 @@ export async function GET(request: NextRequest) {
     if (error) console.error('Auth callback error:', error.message)
   }
 
-  return NextResponse.redirect(`${origin}/login?error=auth_callback_error`)
+  const errorDestination = next.startsWith('/admin') ? '/admin-access' : '/'
+  return NextResponse.redirect(`${origin}${errorDestination}?error=auth_callback_error`)
 }

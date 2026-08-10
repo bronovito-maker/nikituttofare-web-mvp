@@ -12,7 +12,10 @@ export default function AdminAccessPage() {
   const [currentUser, setCurrentUser] = useState<string | null>(null);
 
   useEffect(() => {
-    void supabase.auth.getUser().then(({ data }) => setCurrentUser(data.user?.email ?? null));
+    void supabase.auth
+      .getUser()
+      .then(({ data }) => setCurrentUser(data.user?.email ?? null))
+      .catch(() => setCurrentUser(null));
   }, [supabase]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -20,14 +23,23 @@ export default function AdminAccessPage() {
     setIsLoading(true);
     setStatus(null);
 
-    const redirectTo = `${globalThis.location.origin}/auth/callback?next=/admin`;
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: redirectTo },
-    });
+    try {
+      const redirectTo = `${globalThis.location.origin}/auth/callback?next=/admin`;
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: redirectTo },
+      });
 
-    setStatus(error ? error.message : 'Controlla la tua email per il collegamento di accesso.');
-    setIsLoading(false);
+      setStatus(
+        error
+          ? 'Accesso non disponibile. Verifica la configurazione del servizio e riprova.'
+          : 'Controlla la tua email per il collegamento di accesso.',
+      );
+    } catch {
+      setStatus('Servizio di accesso temporaneamente non raggiungibile. Riprova tra poco.');
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -55,7 +67,7 @@ export default function AdminAccessPage() {
         >
           {isLoading ? 'Invio in corso...' : 'Invia collegamento'}
         </button>
-        {status && <p className="mt-4 text-sm text-slate-300">{status}</p>}
+        {status && <p aria-live="polite" className="mt-4 text-sm text-slate-300">{status}</p>}
       </form>
     </main>
   );
