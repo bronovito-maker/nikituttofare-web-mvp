@@ -28,6 +28,7 @@ export function SiteFooter() {
                     <Link href="/#contact" className="hover:text-foreground transition-colors">Contatti</Link>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-700 hover:text-emerald-800">WhatsApp</a>
                     <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
+                    <Link href="/admin-access" className="text-xs text-muted-foreground/70 hover:text-foreground transition-colors" aria-label="Accedi all'area riservata">Accedi</Link>
                 </div>
 
                 <div className="pt-8 border-t border-border text-muted-foreground text-sm space-y-2">

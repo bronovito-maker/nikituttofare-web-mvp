@@ -50,7 +50,8 @@ async function runPenetrationTest() {
     try {
         const { data, error } = await supabase.from('leads').select('*');
         if (error) {
-            console.log(`${colors.green}SECURE ✅${colors.reset}`);
+            console.log(`${colors.red}ERROR ❌ (query failed: ${error.code})${colors.reset}`);
+            failures++;
         } else if (data && data.length === 0) {
             console.log(`${colors.green}SECURE ✅ (Empty array returned)${colors.reset}`);
         } else {
@@ -59,7 +60,8 @@ async function runPenetrationTest() {
             failures++;
         }
     } catch (e: any) {
-        console.log(`${colors.green}SECURE ✅ (Exception: ${e.message})${colors.reset}`);
+        console.log(`${colors.red}ERROR ❌ (${e.message})${colors.reset}`);
+        failures++;
     }
 
     // --- TEST 2: Public API POST (Tickets) ---
@@ -80,6 +82,7 @@ async function runPenetrationTest() {
         }
     } catch (e: any) {
         console.log(`${colors.yellow}ERROR connecting to API: ${e.message}${colors.reset}`);
+        failures++;
     }
 
     // --- TEST 3: Injection (XSS Payload) ---
@@ -99,7 +102,8 @@ async function runPenetrationTest() {
             console.log(`${colors.green}SAFE ✅${colors.reset}`);
         }
     } catch (e: any) {
-        console.log(`${colors.green}SAFE ✅ (Exception: ${e.message})${colors.reset}`);
+        console.log(`${colors.red}ERROR ❌ (${e.message})${colors.reset}`);
+        failures++;
     }
 
     // --- TEST 4: HMAC Bypass (N8N Proxy) ---
@@ -120,6 +124,7 @@ async function runPenetrationTest() {
         }
     } catch (e: any) {
         console.log(`${colors.yellow}ERROR connecting: ${e.message}${colors.reset}`);
+        failures++;
     }
 
     // --- TEST 5: Authenticated RLS Bypass (Tickets & Leads) ---
@@ -127,7 +132,8 @@ async function runPenetrationTest() {
     const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!SERVICE_KEY) {
-        console.log(`${colors.yellow}SKIPPED ⚠️  (Missing SERVICE_ROLE_KEY)${colors.reset}`);
+        console.log(`${colors.red}ERROR ❌ (Missing SERVICE_ROLE_KEY)${colors.reset}`);
+        failures++;
     } else {
         const adminClient = createClient(SUPABASE_URL!, SERVICE_KEY);
         let victimId = '';
@@ -136,21 +142,23 @@ async function runPenetrationTest() {
 
         try {
             // Create Victim
-            const { data: victim } = await adminClient.auth.admin.createUser({
+            const { data: victim, error: victimError } = await adminClient.auth.admin.createUser({
                 email: `victim_${Date.now()}@test.com`,
                 password: 'password123', // NOSONAR: S2068 - Intentional weak password for ephemeral test user (deleted immediately)
                 email_confirm: true,
                 user_metadata: { role: 'user', full_name: 'Victim User' }
             });
+            if (victimError) throw new Error(`Victim setup failed: ${victimError.message}`);
             if (victim.user) victimId = victim.user.id;
 
             // Create Attacker
-            const { data: attacker } = await adminClient.auth.admin.createUser({
+            const { data: attacker, error: attackerError } = await adminClient.auth.admin.createUser({
                 email: `attacker_${Date.now()}@test.com`,
                 password: 'password123', // NOSONAR: S2068 - Intentional weak password for ephemeral test user (deleted immediately)
                 email_confirm: true,
                 user_metadata: { role: 'user', full_name: 'Attacker User' }
             });
+            if (attackerError) throw new Error(`Attacker setup failed: ${attackerError.message}`);
             if (attacker.user) attackerId = attacker.user.id;
 
             if (!victimId || !attackerId) throw new Error("Failed to create test users");
@@ -211,7 +219,8 @@ async function runPenetrationTest() {
             }
 
         } catch (e: any) {
-            console.log(`${colors.yellow}ERROR: ${e.message}${colors.reset}`);
+            console.log(`${colors.red}ERROR ❌: ${e.message}${colors.reset}`);
+            failures++;
         } finally {
             if (victimId) await adminClient.auth.admin.deleteUser(victimId);
             if (attackerId) await adminClient.auth.admin.deleteUser(attackerId);

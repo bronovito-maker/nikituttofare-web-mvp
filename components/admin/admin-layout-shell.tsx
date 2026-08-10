@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SidebarNav } from '@/components/admin/sidebar-nav';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
@@ -8,12 +8,26 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/s
 
 export function AdminLayoutShell({ children }: Readonly<{ children: React.ReactNode }>) {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
+
+    useEffect(() => {
+        const savedPreference = window.localStorage.getItem('ntf_admin_sidebar_expanded');
+        if (savedPreference === 'true') setIsSidebarExpanded(true);
+    }, []);
+
+    function toggleSidebar() {
+        setIsSidebarExpanded((current) => {
+            const next = !current;
+            window.localStorage.setItem('ntf_admin_sidebar_expanded', String(next));
+            return next;
+        });
+    }
 
     return (
         <div className="flex h-screen w-full bg-background overflow-hidden">
             {/* Desktop Sidebar (Hidden on Mobile) */}
-            <aside className="hidden md:flex w-64 flex-none bg-card border-r border-border z-50 flex-col">
-                <SidebarNav />
+            <aside className={`hidden md:flex flex-none bg-card border-r border-border z-50 flex-col transition-[width] duration-200 ease-out ${isSidebarExpanded ? 'w-64' : 'w-[76px]'}`}>
+                <SidebarNav expanded={isSidebarExpanded} onToggleExpanded={toggleSidebar} />
             </aside>
 
             {/* Main Content Area */}

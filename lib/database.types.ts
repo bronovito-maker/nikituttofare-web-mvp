@@ -14,412 +14,249 @@ export type Database = {
   }
   public: {
     Tables: {
-      assistant_project_memory: {
-        Row: {
-          created_at: string
-          id: string
-          last_tools_used: string | null
-          open_items: Json | null
-          summary: string | null
-          ticket_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          last_tools_used?: string | null
-          open_items?: Json | null
-          summary?: string | null
-          ticket_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          last_tools_used?: string | null
-          open_items?: Json | null
-          summary?: string | null
-          ticket_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "assistant_project_memory_ticket_id_fkey"
-            columns: ["ticket_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-        ]
+      [tableName: string]: {
+        Row: Record<string, any>
+        Insert: Record<string, any>
+        Update: Record<string, any>
+        Relationships: readonly unknown[]
       }
-      customer_assets: {
+      import_batches: {
         Row: {
-          brand: string | null
+          candidates_found: number | null
+          candidates_imported: number | null
+          completed_at: string | null
           created_at: string
+          duplicates_confirmed: number | null
+          error_message: string | null
           id: string
-          install_date: string | null
-          last_maintenance_date: string | null
-          meta_data: Json | null
-          model: string | null
-          name: string
-          next_maintenance_date: string | null
-          type: string
-          user_id: string
+          parser_version: string | null
+          schema_version: number | null
+          source_file: string
+          source_fingerprint: string
+          source_type: string
+          status: Database["public"]["Enums"]["import_batch_status"]
         }
         Insert: {
-          brand?: string | null
+          candidates_found?: number | null
+          candidates_imported?: number | null
+          completed_at?: string | null
           created_at?: string
+          duplicates_confirmed?: number | null
+          error_message?: string | null
           id?: string
-          install_date?: string | null
-          last_maintenance_date?: string | null
-          meta_data?: Json | null
-          model?: string | null
-          name: string
-          next_maintenance_date?: string | null
-          type: string
-          user_id: string
+          parser_version?: string | null
+          schema_version?: number | null
+          source_file: string
+          source_fingerprint: string
+          source_type: string
+          status?: Database["public"]["Enums"]["import_batch_status"]
         }
         Update: {
-          brand?: string | null
+          candidates_found?: number | null
+          candidates_imported?: number | null
+          completed_at?: string | null
           created_at?: string
+          duplicates_confirmed?: number | null
+          error_message?: string | null
           id?: string
-          install_date?: string | null
-          last_maintenance_date?: string | null
-          meta_data?: Json | null
-          model?: string | null
-          name?: string
-          next_maintenance_date?: string | null
-          type?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "customer_assets_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      inventory_items: {
-        Row: {
-          category: string | null
-          created_at: string
-          description: string | null
-          id: string
-          minimum_quantity_alert: number | null
-          name: string
-          quantity_at_hand: number
-          sku: string | null
-          tenant_id: string
-          unit_cost: number | null
-          unit_of_measure: string | null
-          updated_at: string
-        }
-        Insert: {
-          category?: string | null
-          created_at?: string
-          description?: string | null
-          id?: string
-          minimum_quantity_alert?: number | null
-          name: string
-          quantity_at_hand?: number
-          sku?: string | null
-          tenant_id: string
-          unit_cost?: number | null
-          unit_of_measure?: string | null
-          updated_at?: string
-        }
-        Update: {
-          category?: string | null
-          created_at?: string
-          description?: string | null
-          id?: string
-          minimum_quantity_alert?: number | null
-          name?: string
-          quantity_at_hand?: number
-          sku?: string | null
-          tenant_id?: string
-          unit_cost?: number | null
-          unit_of_measure?: string | null
-          updated_at?: string
+          parser_version?: string | null
+          schema_version?: number | null
+          source_file?: string
+          source_fingerprint?: string
+          source_type?: string
+          status?: Database["public"]["Enums"]["import_batch_status"]
         }
         Relationships: []
       }
-      inventory_movements: {
+      job_attachments: {
         Row: {
           created_at: string
+          file_name: string
+          file_path: string
+          file_size: number | null
           id: string
-          inventory_item_id: string
-          job_id: string | null
-          movement_type: string
-          notes: string | null
-          quantity: number
-          technician_id: string | null
-          tenant_id: string
+          job_id: string
+          label: string | null
+          mime_type: string
+          source: string
         }
         Insert: {
           created_at?: string
+          file_name: string
+          file_path: string
+          file_size?: number | null
           id?: string
-          inventory_item_id: string
-          job_id?: string | null
-          movement_type: string
-          notes?: string | null
-          quantity: number
-          technician_id?: string | null
-          tenant_id: string
+          job_id: string
+          label?: string | null
+          mime_type: string
+          source?: string
         }
         Update: {
           created_at?: string
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
           id?: string
-          inventory_item_id?: string
-          job_id?: string | null
-          movement_type?: string
-          notes?: string | null
-          quantity?: number
-          technician_id?: string | null
-          tenant_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "inventory_movements_inventory_item_id_fkey"
-            columns: ["inventory_item_id"]
-            isOneToOne: false
-            referencedRelation: "inventory_items"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "inventory_movements_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "inventory_movements_technician_id_fkey"
-            columns: ["technician_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      job_inventory_usage: {
-        Row: {
-          created_at: string
-          id: string
-          inventory_item_id: string
-          job_id: string
-          notes: string | null
-          quantity_used: number
-          technician_id: string | null
-          tenant_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          inventory_item_id: string
-          job_id: string
-          notes?: string | null
-          quantity_used: number
-          technician_id?: string | null
-          tenant_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          inventory_item_id?: string
           job_id?: string
-          notes?: string | null
-          quantity_used?: number
-          technician_id?: string | null
-          tenant_id?: string
+          label?: string | null
+          mime_type?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_attachments_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_events: {
+        Row: {
+          amount: number | null
+          created_at: string
+          event_date: string
+          event_type: Database["public"]["Enums"]["job_event_type"]
+          id: string
+          import_batch_id: string | null
+          job_id: string
+          manual_override: boolean
+          note: string | null
+          source: string
+          source_reference: string | null
+          title: string | null
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          event_date: string
+          event_type: Database["public"]["Enums"]["job_event_type"]
+          id?: string
+          import_batch_id?: string | null
+          job_id: string
+          manual_override?: boolean
+          note?: string | null
+          source?: string
+          source_reference?: string | null
+          title?: string | null
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          event_date?: string
+          event_type?: Database["public"]["Enums"]["job_event_type"]
+          id?: string
+          import_batch_id?: string | null
+          job_id?: string
+          manual_override?: boolean
+          note?: string | null
+          source?: string
+          source_reference?: string | null
+          title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_events_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "job_events_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          categoria: Database["public"]["Enums"]["job_category"] | null
+          cliente: string
+          confidence: number | null
+          created_at: string
+          deleted_at: string | null
+          data_lavoro: string | null
+          data_primo_contatto: string | null
+          descrizione: string | null
+          id: string
+          import_batch_id: string | null
+          incassato: number | null
+          job_id: string
+          manual_override: boolean
+          materiali: Json | null
+          note: string | null
+          ore_lavoro: number | null
+          preventivo: number | null
+          source_file: string | null
+          source_fingerprint: string | null
+          source_reference: string | null
+          source_type: string | null
+          stato: Database["public"]["Enums"]["job_status"]
+          updated_at: string
+        }
+        Insert: {
+          categoria?: Database["public"]["Enums"]["job_category"] | null
+          cliente: string
+          confidence?: number | null
+          created_at?: string
+          deleted_at?: string | null
+          data_lavoro?: string | null
+          data_primo_contatto?: string | null
+          descrizione?: string | null
+          id?: string
+          import_batch_id?: string | null
+          incassato?: number | null
+          job_id?: string
+          manual_override?: boolean
+          materiali?: Json | null
+          note?: string | null
+          ore_lavoro?: number | null
+          preventivo?: number | null
+          source_file?: string | null
+          source_fingerprint?: string | null
+          source_reference?: string | null
+          source_type?: string | null
+          stato?: Database["public"]["Enums"]["job_status"]
+          updated_at?: string
+        }
+        Update: {
+          categoria?: Database["public"]["Enums"]["job_category"] | null
+          cliente?: string
+          confidence?: number | null
+          created_at?: string
+          deleted_at?: string | null
+          data_lavoro?: string | null
+          data_primo_contatto?: string | null
+          descrizione?: string | null
+          id?: string
+          import_batch_id?: string | null
+          incassato?: number | null
+          job_id?: string
+          manual_override?: boolean
+          materiali?: Json | null
+          note?: string | null
+          ore_lavoro?: number | null
+          preventivo?: number | null
+          source_file?: string | null
+          source_fingerprint?: string | null
+          source_reference?: string | null
+          source_type?: string | null
+          stato?: Database["public"]["Enums"]["job_status"]
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "job_inventory_usage_inventory_item_id_fkey"
-            columns: ["inventory_item_id"]
+            foreignKeyName: "jobs_import_batch_id_fkey"
+            columns: ["import_batch_id"]
             isOneToOne: false
-            referencedRelation: "inventory_items"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "job_inventory_usage_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "job_inventory_usage_technician_id_fkey"
-            columns: ["technician_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
+            referencedRelation: "import_batches"
             referencedColumns: ["id"]
           },
         ]
-      }
-      leads: {
-        Row: {
-          address: string | null
-          city: string | null
-          coordinates: unknown
-          created_at: string | null
-          email: string | null
-          id: string
-          name: string
-          notes: string | null
-          phone: string | null
-          rating: number | null
-          status_called: boolean | null
-          status_confirmed: boolean | null
-          status_mail_sent: boolean | null
-          status_visited: boolean | null
-          type: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          address?: string | null
-          city?: string | null
-          coordinates?: unknown
-          created_at?: string | null
-          email?: string | null
-          id?: string
-          name: string
-          notes?: string | null
-          phone?: string | null
-          rating?: number | null
-          status_called?: boolean | null
-          status_confirmed?: boolean | null
-          status_mail_sent?: boolean | null
-          status_visited?: boolean | null
-          type?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          address?: string | null
-          city?: string | null
-          coordinates?: unknown
-          created_at?: string | null
-          email?: string | null
-          id?: string
-          name?: string
-          notes?: string | null
-          phone?: string | null
-          rating?: number | null
-          status_called?: boolean | null
-          status_confirmed?: boolean | null
-          status_mail_sent?: boolean | null
-          status_visited?: boolean | null
-          type?: string | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      leads_recovery: {
-        Row: {
-          abandoned_at: string
-          chat_session_id: string
-          created_at: string | null
-          detected_intent: string | null
-          extracted_contact: Json | null
-          id: string
-          lead_score: number | null
-          notes: string | null
-          status: Database["public"]["Enums"]["recovery_status"] | null
-          updated_at: string | null
-        }
-        Insert: {
-          abandoned_at: string
-          chat_session_id: string
-          created_at?: string | null
-          detected_intent?: string | null
-          extracted_contact?: Json | null
-          id?: string
-          lead_score?: number | null
-          notes?: string | null
-          status?: Database["public"]["Enums"]["recovery_status"] | null
-          updated_at?: string | null
-        }
-        Update: {
-          abandoned_at?: string
-          chat_session_id?: string
-          created_at?: string | null
-          detected_intent?: string | null
-          extracted_contact?: Json | null
-          id?: string
-          lead_score?: number | null
-          notes?: string | null
-          status?: Database["public"]["Enums"]["recovery_status"] | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      messages: {
-        Row: {
-          chat_session_id: string | null
-          content: string
-          created_at: string
-          id: string
-          image_url: string | null
-          meta_data: Json | null
-          role: string
-          ticket_id: string | null
-        }
-        Insert: {
-          chat_session_id?: string | null
-          content: string
-          created_at?: string
-          id?: string
-          image_url?: string | null
-          meta_data?: Json | null
-          role: string
-          ticket_id?: string | null
-        }
-        Update: {
-          chat_session_id?: string | null
-          content?: string
-          created_at?: string
-          id?: string
-          image_url?: string | null
-          meta_data?: Json | null
-          role?: string
-          ticket_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "messages_ticket_id_fkey"
-            columns: ["ticket_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      n8n_chat_histories: {
-        Row: {
-          created_at: string
-          id: string
-          message: Json
-          session_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          message: Json
-          session_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          message?: Json
-          session_id?: string
-        }
-        Relationships: []
       }
       profiles: {
         Row: {
@@ -484,400 +321,57 @@ export type Database = {
         }
         Relationships: []
       }
-      technician_applications: {
-        Row: {
-          created_at: string
-          email: string
-          experience: string | null
-          id: string
-          name: string
-          notes: string | null
-          partita_iva: string | null
-          phone: string
-          reviewed_at: string | null
-          reviewed_by: string | null
-          specializations: string[]
-          status: string
-          updated_at: string
-          zones: string[]
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          experience?: string | null
-          id?: string
-          name: string
-          notes?: string | null
-          partita_iva?: string | null
-          phone: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          specializations: string[]
-          status?: string
-          updated_at?: string
-          zones: string[]
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          experience?: string | null
-          id?: string
-          name?: string
-          notes?: string | null
-          partita_iva?: string | null
-          phone?: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          specializations?: string[]
-          status?: string
-          updated_at?: string
-          zones?: string[]
-        }
-        Relationships: []
-      }
-      technician_assignment_tokens: {
-        Row: {
-          created_at: string
-          expires_at: string
-          id: string
-          ticket_id: string
-          token: string
-          used_at: string | null
-          used_by: string | null
-        }
-        Insert: {
-          created_at?: string
-          expires_at: string
-          id?: string
-          ticket_id: string
-          token: string
-          used_at?: string | null
-          used_by?: string | null
-        }
-        Update: {
-          created_at?: string
-          expires_at?: string
-          id?: string
-          ticket_id?: string
-          token?: string
-          used_at?: string | null
-          used_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "technician_assignment_tokens_ticket_id_fkey"
-            columns: ["ticket_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "technician_assignment_tokens_used_by_fkey"
-            columns: ["used_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      technician_notifications: {
-        Row: {
-          body: string | null
-          id: string
-          message_content: string | null
-          meta_data: Json | null
-          notification_type: string
-          priority: string | null
-          scheduled_for: string | null
-          sent_at: string
-          status: string
-          technician_id: string | null
-          telegram_message_id: string | null
-          ticket_id: string
-          token_id: string | null
-          type: string | null
-        }
-        Insert: {
-          body?: string | null
-          id?: string
-          message_content?: string | null
-          meta_data?: Json | null
-          notification_type?: string
-          priority?: string | null
-          scheduled_for?: string | null
-          sent_at?: string
-          status?: string
-          technician_id?: string | null
-          telegram_message_id?: string | null
-          ticket_id: string
-          token_id?: string | null
-          type?: string | null
-        }
-        Update: {
-          body?: string | null
-          id?: string
-          message_content?: string | null
-          meta_data?: Json | null
-          notification_type?: string
-          priority?: string | null
-          scheduled_for?: string | null
-          sent_at?: string
-          status?: string
-          technician_id?: string | null
-          telegram_message_id?: string | null
-          ticket_id?: string
-          token_id?: string | null
-          type?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "technician_notifications_ticket_id_fkey"
-            columns: ["ticket_id"]
-            isOneToOne: false
-            referencedRelation: "tickets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "technician_notifications_token_id_fkey"
-            columns: ["token_id"]
-            isOneToOne: false
-            referencedRelation: "technician_assignment_tokens"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      tickets: {
-        Row: {
-          actual_duration_minutes: number | null
-          actual_payment_amount: number | null
-          address: string | null
-          ai_paused: boolean | null
-          asset_id: string | null
-          assigned_at: string | null
-          assigned_technician_id: string | null
-          assistant_thread_id: string | null
-          category: string
-          chat_session_id: string | null
-          city: string | null
-          completed_at: string | null
-          contact_phone: number | null
-          created_at: string
-          created_by_technician_id: string | null
-          customer_name: string | null
-          description: string
-          id: string
-          meta_data: Json | null
-          payment_method: string | null
-          payment_status: string
-          photo_url: string | null
-          price_range_max: number | null
-          price_range_min: number | null
-          priority: string
-          rating: number | null
-          review_created_at: string | null
-          review_text: string | null
-          scheduled_at: string | null
-          source: string | null
-          status: string
-          user_id: string | null
-          work_summary: string | null
-        }
-        Insert: {
-          actual_duration_minutes?: number | null
-          actual_payment_amount?: number | null
-          address?: string | null
-          ai_paused?: boolean | null
-          asset_id?: string | null
-          assigned_at?: string | null
-          assigned_technician_id?: string | null
-          assistant_thread_id?: string | null
-          category: string
-          chat_session_id?: string | null
-          city?: string | null
-          completed_at?: string | null
-          contact_phone?: number | null
-          created_at?: string
-          created_by_technician_id?: string | null
-          customer_name?: string | null
-          description: string
-          id?: string
-          meta_data?: Json | null
-          payment_method?: string | null
-          payment_status?: string
-          photo_url?: string | null
-          price_range_max?: number | null
-          price_range_min?: number | null
-          priority?: string
-          rating?: number | null
-          review_created_at?: string | null
-          review_text?: string | null
-          scheduled_at?: string | null
-          source?: string | null
-          status?: string
-          user_id?: string | null
-          work_summary?: string | null
-        }
-        Update: {
-          actual_duration_minutes?: number | null
-          actual_payment_amount?: number | null
-          address?: string | null
-          ai_paused?: boolean | null
-          asset_id?: string | null
-          assigned_at?: string | null
-          assigned_technician_id?: string | null
-          assistant_thread_id?: string | null
-          category?: string
-          chat_session_id?: string | null
-          city?: string | null
-          completed_at?: string | null
-          contact_phone?: number | null
-          created_at?: string
-          created_by_technician_id?: string | null
-          customer_name?: string | null
-          description?: string
-          id?: string
-          meta_data?: Json | null
-          payment_method?: string | null
-          payment_status?: string
-          photo_url?: string | null
-          price_range_max?: number | null
-          price_range_min?: number | null
-          priority?: string
-          rating?: number | null
-          review_created_at?: string | null
-          review_text?: string | null
-          scheduled_at?: string | null
-          source?: string | null
-          status?: string
-          user_id?: string | null
-          work_summary?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "tickets_asset_id_fkey"
-            columns: ["asset_id"]
-            isOneToOne: false
-            referencedRelation: "user_assets"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tickets_assigned_technician_id_fkey"
-            columns: ["assigned_technician_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tickets_created_by_technician_id_fkey"
-            columns: ["created_by_technician_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "tickets_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      trusted_partners: {
-        Row: {
-          category: string
-          city: string
-          created_at: string
-          id: string
-          internal_notes: string | null
-          name: string
-          phone: string | null
-          rating: number | null
-          updated_at: string
-        }
-        Insert: {
-          category: string
-          city: string
-          created_at?: string
-          id?: string
-          internal_notes?: string | null
-          name: string
-          phone?: string | null
-          rating?: number | null
-          updated_at?: string
-        }
-        Update: {
-          category?: string
-          city?: string
-          created_at?: string
-          id?: string
-          internal_notes?: string | null
-          name?: string
-          phone?: string | null
-          rating?: number | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      user_assets: {
-        Row: {
-          address: string
-          city: string
-          created_at: string
-          id: string
-          notes: string | null
-          user_id: string
-        }
-        Insert: {
-          address: string
-          city: string
-          created_at?: string
-          id?: string
-          notes?: string | null
-          user_id: string
-        }
-        Update: {
-          address?: string
-          city?: string
-          created_at?: string
-          id?: string
-          notes?: string | null
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "user_assets_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
     }
     Views: {
-      orphan_sessions_view: {
-        Row: {
-          chat_session_id: string | null
-          last_message_at: string | null
-        }
-        Relationships: []
+      [viewName: string]: {
+        Row: Record<string, any>
       }
     }
     Functions: {
-      accept_technician_assignment: {
-        Args: { p_technician_id: string; p_token: string }
-        Returns: Json
-      }
-      generate_assignment_token: {
-        Args: { p_expires_hours?: number; p_ticket_id: string }
-        Returns: string
+      [functionName: string]: {
+        Args: Record<string, any>
+        Returns: any
       }
       is_admin: { Args: never; Returns: boolean }
-      is_admin_or_technician: { Args: never; Returns: boolean }
+      next_job_id: { Args: never; Returns: string }
     }
     Enums: {
-      recovery_status: "new" | "contacted" | "recovered" | "discarded"
+      import_batch_status:
+        | "caricata"
+        | "in_analisi"
+        | "pronta"
+        | "confermata"
+        | "scartata"
+        | "errore"
+      job_category:
+        | "Cartongesso"
+        | "Muratura"
+        | "Elettrico"
+        | "Idraulica"
+        | "Tinteggiatura"
+        | "Serramenti"
+        | "Climatizzazione"
+        | "Automazione tapparelle"
+        | "Montaggio mobili"
+        | "Manutenzione"
+        | "Altro"
+      job_event_type:
+        | "Primo contatto"
+        | "Preventivo inviato"
+        | "Preventivo accettato"
+        | "Sopralluogo"
+        | "Lavoro programmato"
+        | "Lavoro iniziato"
+        | "Lavoro completato"
+        | "Pagamento ricevuto"
+        | "Nota di avanzamento"
+      job_status:
+        | "Preventivo"
+        | "In attesa"
+        | "Programmato"
+        | "In corso"
+        | "Completato"
+        | "Rifiutato"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1005,7 +499,46 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      recovery_status: ["new", "contacted", "recovered", "discarded"],
+      import_batch_status: [
+        "caricata",
+        "in_analisi",
+        "pronta",
+        "confermata",
+        "scartata",
+        "errore",
+      ],
+      job_category: [
+        "Cartongesso",
+        "Muratura",
+        "Elettrico",
+        "Idraulica",
+        "Tinteggiatura",
+        "Serramenti",
+        "Climatizzazione",
+        "Automazione tapparelle",
+        "Montaggio mobili",
+        "Manutenzione",
+        "Altro",
+      ],
+      job_event_type: [
+        "Primo contatto",
+        "Preventivo inviato",
+        "Preventivo accettato",
+        "Sopralluogo",
+        "Lavoro programmato",
+        "Lavoro iniziato",
+        "Lavoro completato",
+        "Pagamento ricevuto",
+        "Nota di avanzamento",
+      ],
+      job_status: [
+        "Preventivo",
+        "In attesa",
+        "Programmato",
+        "In corso",
+        "Completato",
+        "Rifiutato",
+      ],
     },
   },
 } as const

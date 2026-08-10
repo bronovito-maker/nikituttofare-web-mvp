@@ -14,7 +14,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
  * This client automatically handles cookie-based session management.
  */
 export function createBrowserClient() {
-  return createSupabaseBrowserClient<Database>(
+  return createSupabaseBrowserClient<any>(
     supabaseUrl,
     supabaseAnonKey
   );

@@ -1,6 +1,6 @@
 # Sicurezza e debito tecnico
 
-Ultimo aggiornamento: 27 luglio 2026.
+Ultimo aggiornamento: 10 agosto 2026.
 
 ## Stato verificato
 
@@ -10,8 +10,8 @@ Ultimo aggiornamento: 27 luglio 2026.
 | TypeScript strict | superato |
 | `npm audit` | 0 vulnerabilita note |
 | Vitest | 13 test su 13 superati |
-| Build Next.js | superata, 45 route generate |
-| Penetration test applicativo | 5 controlli su 5 superati |
+| Build Next.js | superata, 48 route generate |
+| Penetration test applicativo | API/HMAC/XSS superati; RLS bloccato da Supabase non raggiungibile |
 | Browser desktop/mobile | nessun errore console o overflow |
 | Sonar | non eseguito: `SONAR_TOKEN` assente |
 
@@ -59,6 +59,21 @@ la dashboard Sentry per regressioni reali.
 - Payload XSS verificato dal penetration test.
 - Ticket guest non notificati prima della verifica.
 
+## Dati clienti nel repository
+
+- Preventivi, esportazioni clienti e liste contatti non devono essere
+  committati.
+- I dataset locali vanno conservati in `private-data/`, esclusa da Git.
+- `scripts/import-leads.ts` richiede un percorso CSV esplicito e non stampa
+  nomi dei clienti nei log.
+- `.gitignore` esclude il vecchio `scripts/leads.csv`, i CSV `CONTATTI` e i
+  preventivi PDF, DOCX, XLSX e CSV.
+- `.cursor/mcp.json` non deve essere versionato: il token Clarity che conteneva
+  va considerato compromesso e deve essere ruotato.
+- La cronologia Git pubblicata prima del 10 agosto 2026 conteneva due CSV con
+  contatti e un token MCP; e stata riscritta per rimuoverli da tutti i branch
+  pubblicati.
+
 ## Debito residuo noto
 
 | Area | Stato | Azione |
@@ -70,6 +85,7 @@ la dashboard Sentry per regressioni reali.
 | ESLint/TypeScript | Versioni latest-compatible | Rivalutare quando l'ecosistema supporta i major successivi |
 | Test end-to-end | Copertura pubblica manuale, non completa | Aggiungere test automatici Home, Privacy e redirect |
 | CSP | Configurata sia in Next sia nel proxy | Consolidare una fonte unica senza ridurre le protezioni |
+| Supabase/RLS | Host configurato non risolvibile via DNS il 10 agosto 2026 | Ripristinare il progetto e rieseguire `npm run security:test` |
 
 Per questo motivo non viene dichiarato “debito tecnico zero” o “funzionamento
 garantito al 100%”. La base verificata e pronta per il deploy, ma le voci sopra
@@ -89,4 +105,3 @@ npm run sonar:check
 Per il test di sicurezza la build di produzione deve essere in esecuzione. Il
 comando `npm run build` copia automaticamente `public` e `.next/static` nel
 bundle standalone; `npm start` avvia quel bundle.
-

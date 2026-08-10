@@ -6,28 +6,32 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 
 import {
-    Users,
-    Ticket,
     Settings,
     LogOut,
     LayoutGrid,
-    MapPin,
+    BriefcaseBusiness,
+    BarChart3,
+    Upload,
+    Trash2,
+    PanelLeftClose,
+    PanelLeftOpen,
     Sun,
     Moon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
-export function SidebarNav({ expanded = false, onLinkClick }: { readonly expanded?: boolean, readonly onLinkClick?: () => void }) {
+export function SidebarNav({ expanded = false, onLinkClick, onToggleExpanded }: { readonly expanded?: boolean, readonly onLinkClick?: () => void, readonly onToggleExpanded?: () => void }) {
     const pathname = usePathname();
     const router = useRouter();
     const { theme, setTheme } = useTheme();
 
     const navItems = [
         { icon: LayoutGrid, label: 'Dashboard', href: '/admin' },
-        { icon: Ticket, label: 'Ticket', href: '/admin/tickets' },
-        { icon: Users, label: 'Tecnici', href: '/admin/technicians' },
-        { icon: MapPin, label: 'CRM Leads', href: '/admin/leads' },
+        { icon: BriefcaseBusiness, label: 'Lavori', href: '/admin/jobs' },
+        { icon: Trash2, label: 'Cestino', href: '/admin/jobs/trash' },
+        { icon: Upload, label: 'Importa', href: '/admin/imports' },
+        { icon: BarChart3, label: 'Statistiche', href: '/admin/statistics' },
         { icon: Settings, label: 'Settings', href: '/admin/settings' },
     ];
 
@@ -49,12 +53,15 @@ export function SidebarNav({ expanded = false, onLinkClick }: { readonly expande
     return (
         <div className={`flex flex-col ${expanded ? 'items-start px-4' : 'items-center'} py-6 w-full h-full gap-6`}>
             {/* Brand Icon - Link to Home */}
-            <Link href="/" title="Torna al Sito" className={expanded ? "flex items-center gap-3 mb-4 w-full" : ""}>
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20 hover:opacity-80 transition-opacity cursor-pointer flex-shrink-0">
-                    <span className="font-black text-white text-lg">N</span>
-                </div>
-                {expanded && <span className="text-xl font-bold text-foreground tracking-tight">NikiTuttoFare</span>}
-            </Link>
+            <div className={`mb-4 flex w-full items-center ${expanded ? 'justify-between gap-3' : 'justify-center'}`}>
+                <Link href="/" title="Torna al Sito" className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20 transition-opacity hover:opacity-80">
+                        <span className="text-lg font-black text-white">N</span>
+                    </div>
+                    {expanded && <span className="truncate text-xl font-bold tracking-tight text-foreground">NikiTuttoFare</span>}
+                </Link>
+                {onToggleExpanded && <Button type="button" variant="ghost" size="icon" onClick={onToggleExpanded} className="h-10 w-10 shrink-0 rounded-xl text-muted-foreground hover:bg-secondary/50 hover:text-foreground" aria-label={expanded ? 'Riduci barra laterale' : 'Espandi barra laterale'} title={expanded ? 'Riduci barra laterale' : 'Espandi barra laterale'}>{expanded ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}</Button>}
+            </div>
 
             <div className={`flex-1 flex flex-col gap-4 w-full ${!expanded && 'px-2'}`}>
                 <TooltipProvider delayDuration={0}>

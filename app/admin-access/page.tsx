@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { createBrowserClient } from '@/lib/supabase-browser';
 
@@ -9,6 +9,11 @@ export default function AdminAccessPage() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentUser, setCurrentUser] = useState<string | null>(null);
+
+  useEffect(() => {
+    void supabase.auth.getUser().then(({ data }) => setCurrentUser(data.user?.email ?? null));
+  }, [supabase]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +38,7 @@ export default function AdminAccessPage() {
         </div>
         <h1 className="mt-6 text-3xl font-black">Accesso amministrativo</h1>
         <p className="mt-2 text-sm text-slate-400">Area interna riservata.</p>
+        {currentUser && <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-100">Sessione attuale: {currentUser}. Se non è l’account amministratore, inserisci qui l’email admin per ricevere un nuovo collegamento.</p>}
         <label className="mt-8 block text-sm font-bold" htmlFor="admin-email">Email</label>
         <input
           id="admin-email"

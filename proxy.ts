@@ -28,6 +28,7 @@ const LEGACY_CITY_SLUGS = new Set([
 
 export async function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
+    const localAdminBypass = process.env.NODE_ENV === 'development' && process.env.NIKITUTTOFARE_LOCAL_ADMIN === 'true';
     const sectionDestination = LEGACY_SECTION_REDIRECTS[pathname];
 
     if (sectionDestination) {
@@ -111,7 +112,16 @@ export async function proxy(request: NextRequest) {
 
     // Helper: Check roles
     const isTechnicianUser = user?.user_metadata?.role === 'technician';
-    const isAdminUser = user?.user_metadata?.role === 'admin' || user?.email === 'bronovito@gmail.com';
+    let isAdminUser = user?.user_metadata?.role === 'admin' || user?.email === 'bronovito@gmail.com';
+
+    if (user && !isAdminUser) {
+        const { data: profile } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', user.id)
+            .maybeSingle();
+        isAdminUser = profile?.role === 'admin';
+    }
 
     // 1. Technician Area Protection
     if (isTechnician) {
@@ -153,20 +163,20 @@ export async function proxy(request: NextRequest) {
 
     // 3. Admin Protection
     if (isAdmin) {
-        if (!user) {
+        if (!user && !localAdminBypass) {
             return NextResponse.redirect(new URL("/admin-access", request.url));
         }
 
         // Strict Admin Check
-        if (!isAdminUser) {
+        if (!isAdminUser && !localAdminBypass) {
             // Unauthorized: Redirect to home (or 404)
             return NextResponse.redirect(new URL("/", request.url));
         }
     }
 
     // Keep the private admin entry point out of the public customer journey.
-    if (isAdminAccess && user) {
-        return NextResponse.redirect(new URL(isAdminUser ? "/admin" : "/", request.url));
+    if (isAdminAccess && user && isAdminUser) {
+        return NextResponse.redirect(new URL("/admin", request.url));
     }
 
     return response;

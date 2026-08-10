@@ -55,11 +55,17 @@ async function getCoordinates(indirizzo: string, citta: string): Promise<string 
 async function main() {
     console.log('🚀 Avvio importazione Leads...');
 
-    const csvPath = path.join(process.cwd(), 'scripts', 'leads.csv');
+    const inputPath = process.argv[2];
+    if (!inputPath) {
+        console.error('Uso: npx tsx scripts/import-leads.ts <percorso-csv-locale>');
+        console.error('Conserva il CSV in private-data/, cartella esclusa da Git.');
+        process.exit(1);
+    }
+
+    const csvPath = path.resolve(process.cwd(), inputPath);
 
     if (!fs.existsSync(csvPath)) {
-        console.error(`❌ File non trovato: ${csvPath}`);
-        console.error('Assicurati di aver rinominato il file in "leads.csv" e di averlo messo nella cartella "scripts".');
+        console.error('❌ File CSV locale non trovato.');
         process.exit(1);
     }
 
@@ -95,7 +101,7 @@ async function main() {
     let successCount = 0;
     let errorCount = 0;
 
-    for (const row of records) {
+    for (const [index, row] of records.entries()) {
         const nome = row['Nome Struttura'];
 
         const values = Object.values(row).filter(v => v !== '');
@@ -105,7 +111,7 @@ async function main() {
         }
 
         if (!nome) {
-            console.warn('⚠️ Riga incompleta saltata (Nome mancante):', JSON.stringify(row));
+            console.warn(`⚠️ Riga ${index + 1} saltata: nome mancante.`);
             continue;
         }
 
@@ -131,10 +137,9 @@ async function main() {
         });
 
         if (error) {
-            console.error(`❌ Errore insert ${nome}:`, error.message);
+            console.error(`❌ Errore inserimento riga ${index + 1}:`, error.message);
             errorCount++;
         } else {
-            console.log(`✅ Inserito: ${nome} ${coords ? '📍' : ''}`);
             successCount++;
         }
     }
