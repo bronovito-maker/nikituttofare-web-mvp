@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { createJob, searchJobCustomers } from '@/lib/actions/jobs-actions';
+import { markJobsNavigationDestination, readJobsNavigationState } from '@/lib/admin-jobs-navigation';
 import { JOB_CATEGORIES, JOB_STATUSES } from '@/lib/types/jobs';
 
 export function NewJobForm() {
@@ -38,8 +39,20 @@ export function NewJobForm() {
         setError(result.error);
         return;
       }
-      if (result.jobId) router.push(`/admin/jobs/${result.jobId}`);
+      if (result.jobId) {
+        markJobsNavigationDestination(result.jobId);
+        router.replace(`/admin/jobs/${result.jobId}`);
+      }
     });
+  }
+
+  function handleCancel() {
+    const state = readJobsNavigationState();
+    if (state?.openedRoute === 'new') {
+      router.back();
+      return;
+    }
+    router.push(state?.url || '/admin/jobs', { scroll: false });
   }
 
   return (
@@ -63,7 +76,7 @@ export function NewJobForm() {
       <label className="block space-y-1.5 text-sm font-medium">Note<textarea name="note" rows={3} maxLength={4000} className="mt-1.5 w-full rounded-md border bg-background px-3 py-2 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring" /></label>
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <button type="button" onClick={() => router.back()} className="rounded-md border px-4 py-2 text-sm font-medium">Annulla</button>
+        <button type="button" onClick={handleCancel} className="rounded-md border px-4 py-2 text-sm font-medium">Annulla</button>
         <button type="submit" disabled={isPending} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60">{isPending ? 'Salvataggio…' : 'Salva lavoro'}</button>
       </div>
     </form>

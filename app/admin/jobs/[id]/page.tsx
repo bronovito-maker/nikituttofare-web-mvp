@@ -20,5 +20,5 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
   if (eventsError) console.error('Errore caricamento timeline:', eventsError);
 
-  return <div className="p-4 pt-16 md:p-8 md:pt-8"><JobDetail job={job} events={events || []} /></div>;
+  return <div className="p-4 sm:p-6 lg:p-8"><JobDetail job={job} events={events || []} /></div>;
 }

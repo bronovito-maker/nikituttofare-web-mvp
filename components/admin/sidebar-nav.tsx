@@ -32,7 +32,7 @@ export function SidebarNav({ expanded = false, onLinkClick, onToggleExpanded }: 
         { icon: Trash2, label: 'Cestino', href: '/admin/jobs/trash' },
         { icon: Upload, label: 'Importa', href: '/admin/imports' },
         { icon: BarChart3, label: 'Statistiche', href: '/admin/statistics' },
-        { icon: Settings, label: 'Settings', href: '/admin/settings' },
+        { icon: Settings, label: 'Impostazioni', href: '/admin/settings' },
     ];
 
     const handleLogout = () => {
@@ -52,13 +52,13 @@ export function SidebarNav({ expanded = false, onLinkClick, onToggleExpanded }: 
 
     return (
         <div className={`flex flex-col ${expanded ? 'items-start px-4' : 'items-center'} py-6 w-full h-full gap-6`}>
-            {/* Brand Icon - Link to Home */}
+            {/* Il marchio resta nell'area operativa: il sito pubblico non interrompe il flusso admin. */}
             <div className={`mb-4 flex w-full items-center ${expanded ? 'justify-between gap-3' : 'justify-center'}`}>
-                <Link href="/" title="Torna al Sito" className="flex min-w-0 items-center gap-3">
+                <Link href="/admin" title="Dashboard NTF Admin" className="flex min-w-0 items-center gap-3" onClick={onLinkClick}>
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20 transition-opacity hover:opacity-80">
                         <span className="text-lg font-black text-white">N</span>
                     </div>
-                    {expanded && <span className="truncate text-xl font-bold tracking-tight text-foreground">NikiTuttoFare</span>}
+                    {expanded && <span className="truncate text-xl font-bold tracking-tight text-foreground">NTF Admin</span>}
                 </Link>
                 {onToggleExpanded && <Button type="button" variant="ghost" size="icon" onClick={onToggleExpanded} className="h-10 w-10 shrink-0 rounded-xl text-muted-foreground hover:bg-secondary/50 hover:text-foreground" aria-label={expanded ? 'Riduci barra laterale' : 'Espandi barra laterale'} title={expanded ? 'Riduci barra laterale' : 'Espandi barra laterale'}>{expanded ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}</Button>}
             </div>
@@ -66,7 +66,11 @@ export function SidebarNav({ expanded = false, onLinkClick, onToggleExpanded }: 
             <div className={`flex-1 flex flex-col gap-4 w-full ${!expanded && 'px-2'}`}>
                 <TooltipProvider delayDuration={0}>
                     {navItems.map((item) => {
-                        const isActive = pathname === item.href;
+                        const isActive = item.href === '/admin'
+                            ? pathname === '/admin'
+                            : item.href === '/admin/jobs'
+                                ? pathname.startsWith('/admin/jobs') && !pathname.startsWith('/admin/jobs/trash')
+                                : pathname === item.href;
                         const content = (
                             <Link href={item.href} className={expanded ? "w-full" : ""} onClick={onLinkClick}>
                                 <Button

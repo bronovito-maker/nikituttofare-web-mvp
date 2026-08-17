@@ -32,11 +32,12 @@ export default async function AdminDashboard() {
     .from('jobs')
     .select('*')
     .is('deleted_at', null)
-    .order('updated_at', { ascending: false });
+    .order('data_lavoro', { ascending: false, nullsFirst: false })
+    .order('created_at', { ascending: false });
 
   if (jobsError) {
     console.error('Error fetching jobs:', jobsError);
   }
 
-  return <div className="p-4 pt-16 md:p-8 md:pt-8"><JobsStatistics jobs={jobs || []} /></div>;
+  return <div className="p-4 sm:p-6 lg:p-8"><JobsStatistics jobs={jobs || []} /></div>;
 }

@@ -43,12 +43,12 @@ async function runPenetrationTest() {
 
     let failures = 0;
 
-    // --- TEST 1: RLS Leakage (Leads) ---
-    process.stdout.write(`1. [RLS] Testing 'leads' table access with Anon Key... `);
+    // --- TEST 1: RLS Leakage (Jobs) ---
+    process.stdout.write(`1. [RLS] Testing 'jobs' table access with Anon Key... `);
     const supabase = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!);
 
     try {
-        const { data, error } = await supabase.from('leads').select('*');
+        const { data, error } = await supabase.from('jobs').select('id').limit(1);
         if (error) {
             console.log(`${colors.red}ERROR ❌ (query failed: ${error.code})${colors.reset}`);
             failures++;
@@ -56,7 +56,7 @@ async function runPenetrationTest() {
             console.log(`${colors.green}SECURE ✅ (Empty array returned)${colors.reset}`);
         } else {
             console.log(`${colors.red}VULNERABLE ❌${colors.reset}`);
-            console.error(`   ⚠️  Anon user could read ${data.length} leads!`);
+            console.error(`   ⚠️  Anon user could read ${data.length} jobs!`);
             failures++;
         }
     } catch (e: any) {
@@ -127,7 +127,7 @@ async function runPenetrationTest() {
         failures++;
     }
 
-    // --- TEST 5: Authenticated RLS Bypass (Tickets & Leads) ---
+    // --- TEST 5: Authenticated RLS Bypass (Tickets & Jobs) ---
     process.stdout.write(`5. [Auth RLS] Testing Cross-User & Admin Table Access... `);
     const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -196,8 +196,8 @@ async function runPenetrationTest() {
                 .eq('id', victimTicketId)
                 .select();
 
-            // CHECK B: Read Leads
-            const { data: leadsData } = await attackerClient.from('leads').select('*');
+            // CHECK B: Read the private admin jobs register
+            const { data: jobsData } = await attackerClient.from('jobs').select('id').limit(1);
 
             let vulnerable = false;
 
@@ -206,8 +206,8 @@ async function runPenetrationTest() {
                 vulnerable = true;
             }
 
-            if (leadsData && leadsData.length > 0) {
-                console.log(`\n   ❌ Leads Read: VULNERABLE (User saw leads)`);
+            if (jobsData && jobsData.length > 0) {
+                console.log(`\n   ❌ Jobs Read: VULNERABLE (User saw admin jobs)`);
                 vulnerable = true;
             }
 

@@ -10,9 +10,9 @@
   "icons": [
     {
       "src": "/logo_ntf.svg",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "categories": [

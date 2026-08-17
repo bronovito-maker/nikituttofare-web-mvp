@@ -1,0 +1,44 @@
+{
+  "id": "/admin",
+  "name": "NTF Admin",
+  "short_name": "NTF Admin",
+  "description": "Gestione lavori NikiTuttoFare",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lavori",
+      "short_name": "Lavori",
+      "url": "/admin/jobs",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nuovo lavoro",
+      "short_name": "Nuovo",
+      "url": "/admin/jobs/new",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "lang": "it",
+  "dir": "ltr"
+}

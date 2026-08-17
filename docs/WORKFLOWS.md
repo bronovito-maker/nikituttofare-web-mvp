@@ -1,6 +1,6 @@
 # Workflow correnti
 
-Ultimo aggiornamento: 27 luglio 2026.
+Ultimo aggiornamento: 17 agosto 2026.
 
 ## Percorso pubblico
 
@@ -28,6 +28,34 @@ Le aree clienti, tecnici e amministratori restano nel progetto:
 - `/admin-access`: ingresso privato all'area amministrativa.
 
 Queste route non sono presenti nella sitemap pubblica.
+
+## Registro lavori admin
+
+La pagina `/admin/jobs` e il registro operativo principale:
+
+- i lavori sono sempre ordinati per `data_lavoro`, con le date mancanti in
+  fondo e `created_at` come criterio secondario;
+- i filtri di stato coprono Preventivo, In attesa, Programmato, In corso,
+  Completato e Rifiutato;
+- ricerca testuale, categoria e verso dell'ordinamento possono essere
+  combinati;
+- stato, categoria e ordinamento sono riportati nell'URL, cosi i link filtrati
+  restano condivisibili e funzionano anche dalla Dashboard;
+- lo stato del lavoro puo essere aggiornato direttamente da tabella desktop o
+  card mobile.
+
+Aprendo un lavoro o il form di creazione, l'admin memorizza in sessione URL,
+filtri, ricerca, contenitore di scroll, riga visibile e relativo offset. Il
+ritorno tramite pulsante dell'interfaccia o back del browser ripristina lo
+stesso punto senza reload completo. Dopo la creazione, la route del form viene
+sostituita dal dettaglio: il back non riapre un modulo gia inviato ma torna alla
+lista nel punto di partenza.
+
+L'area amministrativa espone il manifest installabile `NTF Admin`. Su Android
+aprire `/admin`, usare **Aggiungi a schermata Home** dal menu del browser e
+rimuovere prima eventuali vecchi collegamenti creati dalla Home pubblica.
+L'app installata parte da `/admin`; se la sessione e scaduta, il proxy conduce
+correttamente ad `/admin-access`.
 
 ## Ticket e privacy
 

@@ -1,6 +1,6 @@
 # Checklist smoke test pre-deploy
 
-Ultimo aggiornamento: 27 luglio 2026.
+Ultimo aggiornamento: 17 agosto 2026.
 
 ## Sito pubblico
 
@@ -29,6 +29,26 @@ Ultimo aggiornamento: 27 luglio 2026.
 4. Un tecnico autenticato deve accedere a `/technician/dashboard`.
 5. Un cliente non tecnico deve essere respinto dalle route tecnico protette.
 6. Verificare logout e callback Supabase.
+
+## Admin lavori e installazione
+
+1. Aprire `/admin/jobs` a 412 px e 1440 px e verificare l'assenza di overflow.
+2. Verificare che l'ordinamento iniziale sia per data lavoro decrescente e che
+   i lavori senza data siano in fondo.
+3. Applicare ogni filtro di stato e controllare conteggio, righe e parametro
+   `stato` nell'URL.
+4. Combinare ricerca, categoria e ordinamento e poi usare **Azzera filtri**.
+5. Aggiornare uno stato e verificare persistenza dopo il refresh.
+6. Controllare che `/admin` esponga `/admin-manifest.webmanifest`, con
+   `start_url` uguale a `/admin`.
+7. Su Android rimuovere eventuali vecchi shortcut, aprire `/admin`, installare
+   `NTF Admin` e verificare che l'icona non apra la Home pubblica.
+8. Scorrere la lista, aprire un lavoro e tornare indietro sia dal pulsante
+   **Lavori** sia dal back del browser: URL, filtri e riga visibile devono
+   restare invariati.
+9. Aprire **Nuovo lavoro** da una lista gia scorsa e usare **Annulla**: la
+   posizione deve essere identica. Dopo un salvataggio reale, il back dal
+   dettaglio deve tornare alla lista e non al form gia inviato.
 
 ## Sicurezza e qualita
 

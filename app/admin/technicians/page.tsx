@@ -29,9 +29,9 @@ export default async function AdminTechniciansPage() {
         .order('created_at', { ascending: false })
 
     return (
-        <div className="flex h-screen w-full bg-background font-sans">
+        <div className="flex min-h-full w-full bg-background font-sans">
             {/* Sidebar removed (Handled by Layout) */}
-            <div className="flex-1 overflow-y-auto bg-background p-4 md:p-8 pt-16 md:pt-8 h-full"> {/* Added pt-16 for mobile menu space */}
+            <div className="h-full flex-1 overflow-y-auto bg-background p-4 sm:p-6 lg:p-8">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-foreground mb-1">Gestione Tecnici</h1>

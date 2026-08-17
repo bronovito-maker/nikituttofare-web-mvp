@@ -1,10 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { FormEvent, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { createJobEvent, moveJobToTrash, updateJob, updateJobStatus } from '@/lib/actions/jobs-actions';
+import { JobsBackButton } from '@/components/admin/jobs/jobs-back-button';
+import { readJobsNavigationState } from '@/lib/admin-jobs-navigation';
 import { JOB_CATEGORIES, JOB_EVENT_TYPES, JOB_STATUSES, type Job, type JobEvent, type JobStatus } from '@/lib/types/jobs';
 
 function formatCurrency(value: number | null) {
@@ -78,11 +79,25 @@ export function JobDetail({ job, events }: Readonly<{ job: Job; events: JobEvent
     }, 'Evento aggiunto.');
   }
 
+  function handleMoveToTrash() {
+    if (!window.confirm(`Spostare nel Cestino il lavoro di ${job.cliente}? Potrai ripristinarlo dal Cestino.`)) return;
+    setMessage(null);
+    startTransition(async () => {
+      const result = await moveJobToTrash(job.id);
+      if (result.error) {
+        setMessage(result.error);
+        return;
+      }
+      const returnState = readJobsNavigationState();
+      router.replace(returnState?.url || '/admin/jobs', { scroll: false });
+    });
+  }
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Link href="/admin/jobs" className="text-sm text-muted-foreground hover:text-foreground">← Lavori</Link>
+          <JobsBackButton openedRoute={job.id} />
           <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">{job.job_id}</p>
           <h1 className="text-3xl font-bold text-foreground">{job.cliente}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{job.descrizione || 'Descrizione mancante'}</p>
@@ -91,7 +106,7 @@ export function JobDetail({ job, events }: Readonly<{ job: Job; events: JobEvent
           <select value={job.stato} onChange={(event) => run(() => updateJobStatus(job.id, event.target.value), 'Stato aggiornato.')} className="h-11 rounded-md border bg-card px-3 text-sm" aria-label="Stato del lavoro">
             {JOB_STATUSES.map((status) => <option key={status}>{status}</option>)}
           </select>
-          <button type="button" onClick={() => { if (window.confirm(`Spostare nel Cestino il lavoro di ${job.cliente}? Potrai ripristinarlo dal Cestino.`)) run(async () => { const result = await moveJobToTrash(job.id); if (result.success) router.push('/admin/jobs'); return result; }, 'Lavoro spostato nel Cestino.'); }} className="h-11 rounded-md border border-destructive/40 px-3 text-sm font-medium text-destructive">Elimina</button>
+          <button type="button" onClick={handleMoveToTrash} disabled={isPending} className="h-11 rounded-md border border-destructive/40 px-3 text-sm font-medium text-destructive disabled:opacity-60">Elimina</button>
         </div>
       </div>
 

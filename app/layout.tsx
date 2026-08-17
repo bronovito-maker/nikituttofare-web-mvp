@@ -39,6 +39,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/logo_ntf.svg",
   },
+  manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {
@@ -109,14 +110,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="it" className={dmSans.variable} suppressHydrationWarning>
+    <html lang="it" className={dmSans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
-        {/* PWA Manifest */}
-        <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
         {/* Performance Optimization: Preconnect to critical origins */}

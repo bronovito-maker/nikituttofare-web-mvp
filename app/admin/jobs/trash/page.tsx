@@ -10,5 +10,5 @@ export default async function JobsTrashPage() {
   const supabase = localAdminBypass ? createAdminClient() : await createServerClient();
   const { data: jobs, error } = await supabase.from('jobs').select('*').not('deleted_at', 'is', null).order('deleted_at', { ascending: false });
   if (error) return <div className="p-6 text-sm text-destructive">Impossibile caricare il Cestino.</div>;
-  return <div className="space-y-4 p-4 pt-16 md:p-8 md:pt-8"><Link href="/admin/jobs" className="text-sm text-muted-foreground hover:text-foreground">← Torna ai lavori</Link><TrashList jobs={jobs || []} /></div>;
+  return <div className="space-y-4 p-4 sm:p-6 lg:p-8"><Link href="/admin/jobs" className="text-sm text-muted-foreground hover:text-foreground">← Torna ai lavori</Link><TrashList jobs={jobs || []} /></div>;
 }

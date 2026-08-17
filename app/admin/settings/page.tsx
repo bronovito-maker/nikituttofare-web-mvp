@@ -1,14 +1,11 @@
-import { SidebarNav } from '@/components/admin/sidebar-nav';
-
 export default function AdminSettingsPage() {
-    return (
-        <div className="flex h-screen w-full bg-[#121212] font-sans">
-            <aside className="w-16 flex-none bg-[#0a0a0a] border-r border-[#333] z-50">
-                <SidebarNav />
-            </aside>
-            <main className="flex-1 flex items-center justify-center text-slate-500">
-                Impostazioni - Work in Progress
-            </main>
-        </div>
-    );
+  return (
+    <div className="p-4 sm:p-6 lg:p-8">
+      <section className="mx-auto max-w-3xl rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Configurazione</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">Impostazioni</h1>
+        <p className="mt-3 text-sm text-muted-foreground">Le preferenze operative dell&apos;area amministrativa saranno disponibili qui.</p>
+      </section>
+    </div>
+  );
 }

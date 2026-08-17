@@ -1,6 +1,6 @@
 # Sicurezza e debito tecnico
 
-Ultimo aggiornamento: 10 agosto 2026.
+Ultimo aggiornamento: 17 agosto 2026.
 
 ## Stato verificato
 
@@ -9,10 +9,10 @@ Ultimo aggiornamento: 10 agosto 2026.
 | ESLint | superato, 0 errori e 0 warning |
 | TypeScript strict | superato |
 | `npm audit` | 0 vulnerabilita note |
-| Vitest | 13 test su 13 superati |
+| Vitest | 18 test su 18 superati |
 | Build Next.js | superata, 48 route generate |
-| Penetration test applicativo | API/HMAC/XSS superati; RLS bloccato da Supabase non raggiungibile |
-| Browser desktop/mobile | nessun errore console o overflow |
+| Penetration test applicativo | 5 controlli su 5 superati, inclusi RLS `jobs` e cross-user |
+| Browser desktop/mobile | admin verificato a 412 px e 1440 px, nessun errore console o overflow |
 | Sonar | non eseguito: `SONAR_TOKEN` assente |
 
 Questi risultati descrivono i controlli eseguiti, non dimostrano assenza
@@ -58,6 +58,10 @@ la dashboard Sentry per regressioni reali.
 - Webhook n8n protetto con firma HMAC.
 - Payload XSS verificato dal penetration test.
 - Ticket guest non notificati prima della verifica.
+- Il service worker admin non usa cache: pagine, sessioni e dati privati non
+  vengono conservati per il funzionamento offline.
+- Il penetration test RLS usa la tabella corrente `jobs`; il controllo legacy
+  sulla tabella eliminata `leads` e stato rimosso.
 
 ## Dati clienti nel repository
 
@@ -85,7 +89,7 @@ la dashboard Sentry per regressioni reali.
 | ESLint/TypeScript | Versioni latest-compatible | Rivalutare quando l'ecosistema supporta i major successivi |
 | Test end-to-end | Copertura pubblica manuale, non completa | Aggiungere test automatici Home, Privacy e redirect |
 | CSP | Configurata sia in Next sia nel proxy | Consolidare una fonte unica senza ridurre le protezioni |
-| Supabase/RLS | Host configurato non risolvibile via DNS il 10 agosto 2026 | Ripristinare il progetto e rieseguire `npm run security:test` |
+| Supabase/RLS | Verificato il 17 agosto 2026 | Rieseguire il penetration test dopo modifiche a schema, policy o auth |
 
 Per questo motivo non viene dichiarato “debito tecnico zero” o “funzionamento
 garantito al 100%”. La base verificata e pronta per il deploy, ma le voci sopra
