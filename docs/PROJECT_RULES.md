@@ -21,8 +21,8 @@ e test.
 - Il posizionamento corrente e definito in `SITE_REPOSITIONING.md`.
 - Non reintrodurre claim H24, pronto intervento o prezzi standard.
 - Le CTA primarie sono telefono e WhatsApp.
-- Home e Privacy sono le sole pagine nella sitemap.
-- Le vecchie route rimangono redirect permanenti, non pagine duplicate.
+- La sitemap include Home, Privacy e le pagine locali con cantieri documentati in `lib/local-work.ts`.
+- Le vecchie route rimangono redirect permanenti, salvo gli URL locali esplicitamente riattivati.
 - Mantenere leggibilita e funzionamento da 320 px in su.
 
 ## Supabase

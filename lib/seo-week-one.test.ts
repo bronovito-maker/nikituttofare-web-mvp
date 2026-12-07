@@ -8,7 +8,14 @@ import { metadata as privacy } from '@/app/privacy/page';
 describe('SEO pubblico', () => {
   it('esclude admin e vecchie pagine dalla sitemap', () => {
     expect(sitemap().map(item => item.url)).toEqual([
-      'https://www.nikituttofare.com', 'https://www.nikituttofare.com/privacy',
+      'https://www.nikituttofare.com',
+      'https://www.nikituttofare.com/privacy',
+      'https://www.nikituttofare.com/rimini/cartongesso',
+      'https://www.nikituttofare.com/riccione/cartongesso',
+      'https://www.nikituttofare.com/riccione/muratore',
+      'https://www.nikituttofare.com/coriano/ristrutturazioni',
+      'https://www.nikituttofare.com/santarcangelo/ristrutturazioni',
+      'https://www.nikituttofare.com/santarcangelo/rifacimento-bagno',
     ]);
   });
   it('consente la scansione del noindex e indica la sitemap canonica', () => {

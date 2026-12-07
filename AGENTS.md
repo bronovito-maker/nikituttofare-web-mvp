@@ -57,7 +57,7 @@ non li supporta.
 
 ## Sito pubblico
 
-La sitemap contiene esclusivamente Home e Privacy. Non reintrodurre:
+La sitemap contiene Home, Privacy e le pagine locali basate su cantieri reali in `lib/local-work.ts`. Non reintrodurre:
 
 - pagina prezzi o listino H24;
 - pagine citta/servizio duplicate;

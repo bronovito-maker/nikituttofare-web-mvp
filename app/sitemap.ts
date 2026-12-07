@@ -1,3 +1,4 @@
+import { LOCAL_WORK, localWorkPath } from '@/lib/local-work';
 import { MetadataRoute } from 'next';
 import { SEO_BASE_URL } from '@/lib/seo-config';
 
@@ -15,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.2,
     },
+    ...LOCAL_WORK.map(work => ({ url: `${SEO_BASE_URL}${localWorkPath(work)}` })),
   ];
 }

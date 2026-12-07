@@ -272,3 +272,72 @@
     padding-top: env(safe-area-inset-top, 16px);
   }
 }
+
+/* Public site palette. Internal screens keep their own theme. */
+.public-brand {
+  --ntf-blue: #005b8d;
+  --ntf-panel: #00476e;
+  --ntf-deep: #003b5c;
+  --ntf-red: #cc1236;
+  --background: 201.28 100% 27.65%;
+  --foreground: 0 0% 100%;
+  --card: 201.27 100% 21.57%;
+  --card-foreground: 0 0% 100%;
+  --muted: 201.27 100% 21.57%;
+  --muted-foreground: 203.48 62.16% 92.75%;
+  --border: 203 48% 72%;
+  background-color: var(--ntf-blue);
+  color: #fff;
+}
+
+.public-brand a:focus-visible,
+.public-brand button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--ntf-deep);
+}
+
+.public-brand .site-cta {
+  border: 1px solid #fff;
+  background-color: var(--ntf-red);
+  color: #fff;
+}
+.public-brand .site-cta:hover { background-color: #aa102e; }
+
+.public-brand .site-outline {
+  border: 1px solid #fff;
+  background-color: var(--ntf-deep);
+  color: #fff;
+}
+.public-brand .site-outline:hover { background-color: var(--ntf-panel); }
+
+.public-brand .site-icon {
+  background-color: #fff;
+  color: var(--ntf-deep);
+}
+
+.public-brand .site-header,
+.public-brand .site-mobile-menu {
+  background-color: var(--ntf-blue);
+}
+.public-brand .site-header nav a,
+.public-brand .site-mobile-menu nav a,
+.public-brand .site-mobile-menu nav svg,
+.public-brand .site-footer a {
+  color: #fff;
+}
+.public-brand .site-header nav a:hover,
+.public-brand .site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.public-brand .site-mobile-menu nav a:hover { background-color: var(--ntf-deep); }
+
+.public-brand .site-legal { line-height: 1.7; overflow-wrap: anywhere; }
+.public-brand .site-legal h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 850; line-height: 1.14; }
+.public-brand .site-legal h2 { margin-top: 2rem; font-size: 1.5rem; font-weight: 800; }
+.public-brand .site-legal h3 { margin-top: 1.5rem; font-weight: 750; }
+.public-brand .site-legal :is(p, ul, ol, hr) { margin-top: .9rem; }
+.public-brand .site-legal ul { list-style: disc; padding-inline-start: 1.5rem; }
+.public-brand .site-legal ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.public-brand .site-legal a { color: #fff; text-decoration: underline; text-underline-offset: .18em; }

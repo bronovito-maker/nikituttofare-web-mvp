@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { PublicBrandLogo } from '@/components/layout/public-brand-logo';
 
 export const metadata = {
   alternates: { canonical: '/privacy' },
@@ -9,24 +9,19 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="public-brand min-h-screen">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200/50 bg-white/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-background backdrop-blur-xl">
         <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg shadow-md">
-              <Image src="/logo_ntf.svg" alt="NikiTuttoFare Logo" fill className="object-cover" />
-            </div>
-            <span className="text-lg font-bold text-slate-900">
-              Niki<span className="text-blue-600">Tuttofare</span>
-            </span>
+            <PublicBrandLogo />
           </Link>
         </div>
       </header>
 
       {/* Content */}
       <main className="max-w-4xl mx-auto px-4 py-12">
-        <article className="prose prose-slate max-w-none">
+        <article className="site-legal">
           <h1>Informativa sulla Privacy</h1>
           <p className="lead">
             Ultimo aggiornamento: Gennaio 2026
@@ -149,7 +144,7 @@ export default function PrivacyPage() {
 
           <hr />
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             Per qualsiasi domanda, contattaci:<br />
             📧 <a href="mailto:bronovito@gmail.com">bronovito@gmail.com</a><br />
             📞 +39 346 102 7447
@@ -158,13 +153,13 @@ export default function PrivacyPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-slate-200 bg-white">
-        <div className="max-w-4xl mx-auto px-4 text-center text-sm text-slate-500">
+      <footer className="py-8 border-t border-border bg-card">
+        <div className="max-w-4xl mx-auto px-4 text-center text-sm text-muted-foreground">
           <p>© 2026 NikiTuttoFare</p>
           <div className="mt-2 space-x-4">
-            <Link href="/" className="hover:text-slate-700">Home</Link>
-            <Link href="/privacy" className="hover:text-slate-700">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-700">Termini di Servizio</Link>
+            <Link href="/" className="hover:underline">Home</Link>
+            <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
+            <Link href="/terms" className="hover:underline">Termini di Servizio</Link>
           </div>
         </div>
       </footer>

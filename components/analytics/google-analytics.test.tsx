@@ -31,6 +31,11 @@ it('blocca eventi senza consenso, traccia clic senza dati personali e si ferma a
   expect(gtag).toHaveBeenCalledWith('event', 'whatsapp_click', { page_path: '/', transport_type: 'beacon' });
   expect(JSON.stringify(gtag.mock.calls)).not.toContain('dati-personali');
   gtag.mockClear();
+  state.path = '/coriano/ristrutturazioni';
+  act(() => root.render(<GoogleAnalytics />));
+  click();
+  expect(gtag).toHaveBeenCalledWith('event', 'whatsapp_click', { page_path: '/coriano/ristrutturazioni', transport_type: 'beacon' });
+  gtag.mockClear();
   state.allowed = false;
   act(() => root.render(<GoogleAnalytics />));
   click();

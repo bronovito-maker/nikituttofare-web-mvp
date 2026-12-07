@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     canonical: SEO_BASE_URL,
   },
   icons: {
-    icon: "/logo_ntf.svg",
+    icon: "/brand/ntf-mark.png",
   },
   manifest: "/manifest.json",
 };
@@ -48,7 +48,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#0f172a",
+  themeColor: "#005b8d",
 };
 
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";

@@ -100,3 +100,19 @@ Search Console, proprietà di dominio nikituttofare.com, ricerca Web dal 6 sette
 - La misurazione avanzata ha abilitato eventi di page view sui cambi della cronologia del browser. Coordinare la disattivazione di quella singola opzione con il rilascio del tracciamento esplicito, poi verificare un solo page_view a navigazione e un solo evento per clic con consenso.
 - Priorità: pubblicare il noindex con autorizzazione, far rileggere /admin-access e reinviare la sitemap canonica. In parallelo preparare una sezione cartongesso più riconoscibile sulla home con lavori reali nell'area Rimini/Riccione e misurare se la home assorbe le impressioni; valutare una pagina dedicata in base ai nuovi dati.
 - Le impostazioni Google sono state consultate in sola lettura. Rilascio, aggiornamento database, reinvio sitemap e convalida dei nuovi eventi in produzione restano da fare.
+
+## Rilascio del 7 dicembre 2026
+
+- Produzione Vercel sul commit f67d489, pubblicato da main. Verificati risposte HTTP, noindex admin, canonical privacy, sitemap, robots, redirect legacy, API amministrative protette e CSP GA4.
+- Migrazione 20261207000000 applicata e registrata. Il titolare verificato è l'unico amministratore. Il secondo profilo è stato ricondotto al ruolo utente su conferma del titolare.
+- Search Console ha accettato il reinvio della sitemap canonica. Il test URL pubblicato di /admin-access rileva il noindex. Google disabilita la richiesta di indicizzazione per la pagina; resta da controllare la rimozione dall'indice dopo la scansione ordinaria.
+- Nel report GA4 in tempo reale sono comparsi page_view e whatsapp_click dopo il collaudo con consenso analitico. Il clic telefono resta da confermare nel report con un uso reale. La configurazione GA4 è stata lasciata intatta.
+- La build approvata aveva cinque segnalazioni moderate nella catena Sentry/glob e nessuna alta o critica. Il controllo dei permessi è stato eseguito con PostgreSQL isolato, verifica di configurazione e smoke test HTTP, senza eseguire sul database di produzione la suite che crea utenti e record.
+
+## Avvio settimana 2
+
+Lint dei file modificati e build completati. Nell’HTML generato il collegamento dalla scheda del servizio punta al titolo del lavoro di Rimini.
+
+- Bozza sul branch locale seo/settimana-2-cartongesso: evidenziato il servizio cartongesso a Rimini e Riccione e collegato il caso reale del ribassamento a Rimini dalla scheda del servizio.
+- Dopo il prossimo rilascio, confrontare con periodicità settimanale le impressioni della home per cartongesso e ristrutturazioni, i clic WhatsApp e telefono, e lo stato di /admin-access. Usare il periodo precedente come riferimento e tenere separate Rimini e Riccione.
+- Base di partenza Search Console: cartongesso Rimini 39 impressioni di cui una sulla home; ristrutturazioni Rimini 14 impressioni sulla home. Per Riccione, report senza dati sui due filtri.

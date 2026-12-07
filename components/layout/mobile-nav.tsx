@@ -3,22 +3,26 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { m, AnimatePresence } from 'framer-motion';
-import { Menu, Home, Info, MessageCircle, HardHat, FolderKanban, Phone } from 'lucide-react';
+import { Menu, Home, Info, MessageCircle, HardHat, FolderKanban, Phone, X } from 'lucide-react';
+import { PublicBrandLogo } from '@/components/layout/public-brand-logo';
 import { Button } from '@/components/ui/button';
 import { GENERAL_PHONE, GENERAL_PHONE_LINK, WHATSAPP_LINK } from '@/lib/constants';
 
-export function MobileNav() {
+export function MobileNav({ branded = false }: Readonly<{ branded?: boolean }>) {
     const [isOpen, setIsOpen] = useState(false);
 
     // Prevent body scroll when menu is open
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
+        if (!isOpen) return;
+        const before = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsOpen(false);
+        };
+        document.addEventListener('keydown', closeOnEscape);
         return () => {
-            document.body.style.overflow = '';
+            document.body.style.overflow = before;
+            document.removeEventListener('keydown', closeOnEscape);
         };
     }, [isOpen]);
 
@@ -36,8 +40,10 @@ export function MobileNav() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(true)}
-                className="relative z-50 h-11 w-11 hover:bg-transparent"
-                aria-label="Open Menu"
+                className={`relative z-50 h-11 w-11 hover:bg-transparent ${branded ? 'text-white hover:text-white' : ''}`}
+                aria-label="Apri menu"
+                aria-expanded={isOpen}
+                aria-controls="site-mobile-panel"
             >
                 <Menu className="w-8 h-8" />
             </Button>
@@ -61,10 +67,14 @@ export function MobileNav() {
                             animate={{ x: 0 }}
                             exit={{ x: '100%' }}
                             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className="fixed right-0 top-0 bottom-0 z-[10001] w-[85%] max-w-[320px] bg-background border-l border-border shadow-2xl flex flex-col h-[100dvh]"
+                            id="site-mobile-panel"
+                            className="site-mobile-menu fixed right-0 top-0 bottom-0 z-[10001] w-[85%] max-w-[320px] bg-background border-l border-border shadow-2xl flex flex-col h-[100dvh]"
                         >
                             <div className="flex items-center justify-between p-6 border-b border-border/50">
-                                <span className="font-bold text-2xl text-foreground tracking-tight">Menu</span>
+                                {branded ? <PublicBrandLogo /> : <span className="font-bold text-2xl text-foreground tracking-tight">Menu</span>}
+                                <button type="button" onClick={() => setIsOpen(false)} aria-label="Chiudi menu" className="rounded-md p-2 text-foreground">
+                                    <X className="size-6" aria-hidden="true" />
+                                </button>
                             </div>
 
                             <nav className="flex-1 px-6 py-4 space-y-4 overflow-y-auto">
@@ -85,15 +95,15 @@ export function MobileNav() {
                             </nav>
 
                             <div className="p-6 mt-auto space-y-3">
-                                <a href={GENERAL_PHONE_LINK} className="flex h-14 items-center justify-center gap-2 rounded-xl bg-blue-700 text-lg font-black text-white">
+                                <a href={GENERAL_PHONE_LINK} className={`flex h-14 items-center justify-center gap-2 rounded-xl text-lg font-black text-white ${branded ? 'site-outline' : 'bg-blue-700'}`}>
                                     <Phone className="h-5 w-5" />
                                     Chiama +39 {GENERAL_PHONE}
                                 </a>
-                                <a href={`${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20avrei%20bisogno%20di%20un%20lavoro%20a%20%5BCOMUNE%5D.%20Si%20tratta%20di%3A%20%5BBREVE%20DESCRIZIONE%5D.%20Ti%20invio%20alcune%20foto.`} target="_blank" rel="noopener noreferrer" className="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-lg font-black text-slate-950">
+                                <a href={`${WHATSAPP_LINK}?text=Ciao%20Niki%2C%20avrei%20bisogno%20di%20un%20lavoro%20a%20%5BCOMUNE%5D.%20Si%20tratta%20di%3A%20%5BBREVE%20DESCRIZIONE%5D.%20Ti%20invio%20alcune%20foto.`} target="_blank" rel="noopener noreferrer" className={`flex h-14 items-center justify-center gap-2 rounded-xl text-lg font-black ${branded ? 'site-cta' : 'bg-[#25D366] text-slate-950'}`}>
                                     <MessageCircle className="h-5 w-5" />
                                     WhatsApp
                                 </a>
-                                <p className="text-xs text-center text-slate-500">
+                                <p className="text-xs text-center text-muted-foreground">
                                     © {new Date().getFullYear()} NikiTuttoFare
                                 </p>
                             </div>

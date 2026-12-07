@@ -1,3 +1,4 @@
+import { isLocalWorkPath } from '@/lib/local-work';
 import { isAuthorizedAdmin } from '@/lib/admin-authorization';
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
@@ -37,7 +38,7 @@ export async function proxy(request: NextRequest) {
     }
 
     const firstPathSegment = pathname.split('/').filter(Boolean)[0];
-    if (firstPathSegment && LEGACY_CITY_SLUGS.has(firstPathSegment)) {
+    if (firstPathSegment && LEGACY_CITY_SLUGS.has(firstPathSegment) && !isLocalWorkPath(pathname)) {
         return NextResponse.redirect(new URL('/', request.url), 301);
     }
 

@@ -37,10 +37,11 @@ superfici, accessibilita, materiali, protezioni e finitura richiesta.
 
 ## Pagine pubbliche e sitemap
 
-La sitemap genera esclusivamente:
+La sitemap contiene:
 
 - `/`
 - `/privacy`
+- le pagine locali basate su lavori reali in `lib/local-work.ts`
 
 Le aree `/admin`, `/dashboard`, `/technician` e le API sono funzionali ma non
 fanno parte del percorso pubblico indicizzato.
@@ -61,7 +62,7 @@ obsolete:
 | `/login` | `/` |
 | `/prezzi` | `/#method` |
 | `/servizi` | `/#services` |
-| pagine citta e citta/servizio | `/` |
+| vecchi URL citta e citta/servizio non riattivati | `/` |
 
 I file delle vecchie pagine sono stati eliminati. Il redirect resta nel proxy
 per evitare errori 404 da link esterni, preferiti o risultati di ricerca.

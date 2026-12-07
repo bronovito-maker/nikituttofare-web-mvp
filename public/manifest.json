@@ -4,14 +4,14 @@
   "description": "Cartongesso, opere murarie, ripristini, piastrelle, tinteggiatura e tapparelle a Rimini, Riccione e dintorni.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#005b8d",
+  "theme_color": "#005b8d",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/logo_ntf.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/brand/ntf-mark.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
       "purpose": "any"
     }
   ],

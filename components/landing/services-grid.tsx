@@ -15,7 +15,7 @@ const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>>
 
 export function ServicesGrid() {
     return (
-        <section className="py-20 px-4 sm:px-6 bg-slate-50 dark:bg-[#080808]">
+        <section className="py-20 px-4 sm:px-6 bg-[var(--ntf-deep)]">
             <div className="max-w-7xl mx-auto">
                 <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
@@ -32,20 +32,28 @@ export function ServicesGrid() {
                         const Icon = SERVICE_ICONS[service.slug] || Blocks;
                         return (
                             <div key={service.slug} className="group h-full">
-                                <Card className="h-full p-8 border-border hover:border-blue-500/30 hover:bg-white dark:hover:bg-blue-950/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
+                                <Card className="h-full p-8 border-border hover:bg-[var(--ntf-deep)] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col">
                                     <div className="flex items-start justify-between mb-6">
-                                        <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-900/10 flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-300">
-                                            <Icon className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors duration-300" />
+                                        <div className="w-14 h-14 rounded-2xl site-icon flex items-center justify-center transition-colors duration-300">
+                                            <Icon className="size-7" aria-hidden="true" />
                                         </div>
                                     </div>
 
-                                    <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    <h3 className="text-2xl font-bold text-foreground mb-3 transition-colors">
                                         {service.name}
                                     </h3>
 
-                                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-base flex-1">
+                                    <p className="text-muted-foreground leading-relaxed text-base flex-1">
                                         {service.examples}
                                     </p>
+                                    {service.slug === 'cartongesso' && (
+                                        <a
+                                            href="#cartongesso-rimini-lavoro"
+                                            className="mt-4 inline-flex self-start font-semibold text-white underline underline-offset-4"
+                                        >
+                                            Guarda il lavoro in cartongesso a Rimini
+                                        </a>
+                                    )}
                                 </Card>
                             </div>
                         );

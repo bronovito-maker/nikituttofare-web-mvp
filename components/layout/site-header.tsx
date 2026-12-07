@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone } from 'lucide-react';
+import { PublicBrandLogo } from '@/components/layout/public-brand-logo';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { GENERAL_PHONE, GENERAL_PHONE_LINK } from '@/lib/constants';
 
-export function SiteHeader() {
+export function SiteHeader({ branded = false }: Readonly<{ branded?: boolean }>) {
     return (
-        <header className="sticky top-0 z-[9999] w-full border-b border-slate-200/80 bg-[#fffdf8]/95 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+        <header className="site-header sticky top-0 z-[9999] w-full border-b border-slate-200/80 bg-[#fffdf8]/95 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-5">
                 <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                     <Link href="/" className="flex items-center gap-2 sm:gap-3">
+                        {branded ? <PublicBrandLogo /> : <>
                         <div className="relative h-9 sm:h-11 w-9 sm:w-11 overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow flex-shrink-0">
                             <Image src="/logo_ntf.svg" alt="Logo NikiTuttoFare" fill className="object-cover" priority />
                         </div>
@@ -21,6 +23,7 @@ export function SiteHeader() {
                             </span>
                             <span className="hidden sm:block text-xs text-muted-foreground font-medium">Cartongesso, muratura e finiture</span>
                         </div>
+                        </>}
                     </Link>
                 </div>
 
@@ -34,7 +37,7 @@ export function SiteHeader() {
 
                     <a
                         href={GENERAL_PHONE_LINK}
-                        className="hidden md:flex items-center gap-3 rounded-xl bg-blue-700 px-4 py-2.5 text-white shadow-lg shadow-blue-900/15 transition-colors hover:bg-blue-800"
+                        className={`hidden items-center gap-3 rounded-xl px-4 py-2.5 text-white shadow-lg transition-colors md:flex ${branded ? 'site-outline' : 'bg-blue-700 hover:bg-blue-800'}`}
                     >
                         <Phone className="h-5 w-5" />
                         <span>
@@ -43,8 +46,8 @@ export function SiteHeader() {
                         </span>
                     </a>
 
-                    <div className="md:hidden">
-                        <MobileNav />
+                    <div className={branded ? 'lg:hidden' : 'md:hidden'}>
+                        <MobileNav branded={branded} />
                     </div>
                 </div>
             </div>

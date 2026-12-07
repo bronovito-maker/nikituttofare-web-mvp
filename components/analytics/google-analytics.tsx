@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Script from 'next/script';
+import { isLocalWorkPath } from '@/lib/local-work';
 import { usePathname } from 'next/navigation';
 import { useConsentCheck } from '@/components/providers/cookie-consent-provider';
 
@@ -18,7 +19,7 @@ export function GoogleAnalytics() {
   const pathname = usePathname();
   // Only public pages: never send admin paths, tokens, query strings or contact details.
   const enabled = process.env.NODE_ENV === 'production' && analyticsAllowed
-    && (pathname === '/' || pathname === '/privacy');
+    && (pathname === '/' || pathname === '/privacy' || isLocalWorkPath(pathname));
 
   useEffect(() => {
     const browser = window as AnalyticsWindow;

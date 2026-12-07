@@ -32,10 +32,10 @@ export const SEO_CITIES: City[] = [
 // Phase 1: Core Services
 export const SEO_SERVICES: Service[] = [
     {
-        name: 'Cartongesso e controsoffitti',
+        name: 'Cartongesso e controsoffitti a Rimini e Riccione',
         slug: 'cartongesso',
         priority: 0.9,
-        examples: 'Controsoffitti, velette, chiusure, pareti, nicchie e ripristini. Soluzioni su misura con stuccatura, rasatura e tinteggiatura finale.',
+        examples: 'Realizzo pareti divisorie, controsoffitti, velette e nicchie su misura. Negli interventi di ristrutturazione interna mi occupo anche di chiudere vani e ripristinare superfici, dalla posa alla rasatura e alla tinteggiatura.',
         variants: [
             'Soluzioni su misura per modificare gli spazi e integrare predisposizioni già realizzate da professionisti abilitati.',
             'Mi occupo di chiusure, velette, nicchie e finiture complete con stuccatura, rasatura e tinteggiatura finale.',

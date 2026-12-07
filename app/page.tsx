@@ -1,9 +1,12 @@
+import Link from 'next/link';
+import { LOCAL_WORK, localWorkPath } from '@/lib/local-work';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { StickyActionNav } from '@/components/landing/sticky-action-nav';
 import { HeroContent } from '@/components/landing/hero-content';
 import { ServicesGrid } from '@/components/landing/services-grid';
 import { RecentWorks } from '@/components/landing/recent-works';
+import { GoogleReviews } from '@/components/landing/google-reviews';
 import { BioSection } from '@/components/landing/bio-section';
 import { SmallJobsCallout } from '@/components/landing/small-jobs-callout';
 import { WhyChooseUs } from '@/components/landing/why-choose-us';
@@ -13,12 +16,11 @@ import { SecondHomes, ServiceAreas, WorkEvaluation } from '@/components/landing/
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#fffdf8] pb-24 text-foreground sm:pb-0 dark:bg-background">
-      <SiteHeader />
+    <div className="public-brand flex min-h-screen flex-col pb-20 sm:pb-0">
+      <SiteHeader branded />
 
       <main className="flex-1">
         <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:py-28">
-          <div className="absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(circle_at_15%_10%,rgba(245,165,36,0.18),transparent_38%),radial-gradient(circle_at_90%_20%,rgba(21,84,163,0.16),transparent_34%)]" />
           <div className="mx-auto max-w-7xl">
             <HeroContent />
           </div>
@@ -31,9 +33,22 @@ export default function Home() {
         <SmallJobsCallout />
 
         <div id="works">
+          <section aria-labelledby="cantieri-locali" className="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
+            <h2 id="cantieri-locali" className="text-3xl font-black tracking-tight sm:text-4xl">Cantieri a Rimini, Riccione e dintorni</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {LOCAL_WORK.filter(work => !work.parentService).map(work => (
+                <li key={localWorkPath(work)} className="rounded-2xl border bg-card p-5">
+                  <Link href={localWorkPath(work)} className="font-bold text-white underline underline-offset-4">
+                    {work.heading}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <RecentWorks />
         </div>
 
+        <GoogleReviews />
         <WorkEvaluation />
         <WhyChooseUs />
         <HowItWorks />
@@ -51,7 +66,7 @@ export default function Home() {
       </main>
 
       <StickyActionNav />
-      <SiteFooter />
+      <SiteFooter branded />
     </div>
   );
 }
