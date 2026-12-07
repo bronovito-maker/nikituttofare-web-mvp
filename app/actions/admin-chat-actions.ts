@@ -1,9 +1,11 @@
 'use server';
 
+import { requireAdminSession } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-server';
 import { revalidatePath } from 'next/cache';
 
 export async function getChatHistory(ticketId?: string, sessionId?: string) {
+    await requireAdminSession();
     const supabase = createAdminClient();
 
     // Start building the query
@@ -36,6 +38,7 @@ export async function getChatHistory(ticketId?: string, sessionId?: string) {
 }
 
 export async function sendAdminMessage(content: string, ticketId?: string, sessionId?: string) {
+    await requireAdminSession();
     const supabase = createAdminClient();
 
     const messageData = {
@@ -59,6 +62,7 @@ export async function sendAdminMessage(content: string, ticketId?: string, sessi
 }
 
 export async function toggleAutopilot(ticketId: string, paused: boolean) {
+    await requireAdminSession();
     const supabase = createAdminClient();
 
     // Assuming we added ai_paused to tickets table as per plan

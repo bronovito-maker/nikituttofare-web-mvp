@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { useCookieConsent } from '@/components/providers/cookie-consent-provider';
 import { GENERAL_PHONE, GENERAL_PHONE_LINK, WHATSAPP_LINK } from '@/lib/constants';
 
 export function SiteFooter() {
+    const { resetConsent } = useCookieConsent();
     return (
         <footer className="py-12 lg:py-16 bg-card border-t border-border text-center mb-20 sm:mb-0">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
@@ -27,6 +29,7 @@ export function SiteFooter() {
                     <Link href="/#about" className="hover:text-foreground transition-colors">Chi sono</Link>
                     <Link href="/#contact" className="hover:text-foreground transition-colors">Contatti</Link>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-700 hover:text-emerald-800">WhatsApp</a>
+                    <button type="button" onClick={resetConsent} className="hover:text-foreground transition-colors">Preferenze cookie</button>
                     <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
                     <Link href="/admin-access" className="text-xs text-muted-foreground/70 hover:text-foreground transition-colors" aria-label="Accedi all'area riservata">Accedi</Link>
                 </div>

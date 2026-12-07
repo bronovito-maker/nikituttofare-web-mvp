@@ -1,6 +1,7 @@
+import { isAuthorizedAdmin } from '@/lib/admin-authorization';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createServerClient, createAdminClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-server';
 import { getCurrentUser } from '@/lib/supabase-helpers';
 
 
@@ -40,14 +41,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Non autenticato' }, { status: 401 });
     }
 
-    const supabase = await createServerClient();
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError || !profile || profile.role !== 'admin') {
+    if (!isAuthorizedAdmin(user)) {
       return NextResponse.json({ error: 'Non autorizzato' }, { status: 403 });
     }
 
@@ -115,14 +109,7 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Non autenticato' }, { status: 401 });
     }
 
-    const supabase = await createServerClient();
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError || !profile || profile.role !== 'admin') {
+    if (!isAuthorizedAdmin(user)) {
       return NextResponse.json({ error: 'Non autorizzato' }, { status: 403 });
     }
 

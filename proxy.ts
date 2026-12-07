@@ -1,3 +1,4 @@
+import { isAuthorizedAdmin } from '@/lib/admin-authorization';
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -79,11 +80,11 @@ export async function proxy(request: NextRequest) {
     // =========================================================================
     const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms https://cdn.zirel.org;
+    script-src https://www.googletagmanager.com 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms https://cdn.zirel.org;
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data: https://mqgkominidcysyakcbio.supabase.co https://*.openstreetmap.org https://*.zirel.org;
     font-src 'self' data:;
-    connect-src 'self' https://mqgkominidcysyakcbio.supabase.co wss://mqgkominidcysyakcbio.supabase.co https://*.sentry.io https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://*.zirel.org wss://*.zirel.org https://*.up.railway.app;
+    connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com 'self' https://mqgkominidcysyakcbio.supabase.co wss://mqgkominidcysyakcbio.supabase.co https://*.sentry.io https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://*.zirel.org wss://*.zirel.org https://*.up.railway.app;
     worker-src 'self' blob:;
     frame-src 'self' https://*.zirel.org;
     object-src 'none';
@@ -112,16 +113,7 @@ export async function proxy(request: NextRequest) {
 
     // Helper: Check roles
     const isTechnicianUser = user?.user_metadata?.role === 'technician';
-    let isAdminUser = user?.user_metadata?.role === 'admin' || user?.email === 'bronovito@gmail.com';
-
-    if (user && !isAdminUser) {
-        const { data: profile } = await supabase
-            .from('profiles')
-            .select('role')
-            .eq('id', user.id)
-            .maybeSingle();
-        isAdminUser = profile?.role === 'admin';
-    }
+    const isAdminUser = isAuthorizedAdmin(user);
 
     // 1. Technician Area Protection
     if (isTechnician) {

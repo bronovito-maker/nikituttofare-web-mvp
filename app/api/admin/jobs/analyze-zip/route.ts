@@ -1,3 +1,4 @@
+import { isAuthorizedAdmin } from '@/lib/admin-authorization';
 import { createHash } from 'node:crypto';
 
 import { unzipSync } from 'fflate';
@@ -197,8 +198,7 @@ export async function POST(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: 'Non autorizzato' }, { status: 401 });
 
-    const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-    if (profile?.role !== 'admin') return NextResponse.json({ error: 'Accesso riservato all’amministrazione' }, { status: 403 });
+    if (!isAuthorizedAdmin(user)) return NextResponse.json({ error: 'Accesso riservato all’amministrazione' }, { status: 403 });
     if (!apiKey) return NextResponse.json({ error: 'OPENAI_API_KEY non configurata sul server.' }, { status: 503 });
 
     const formData = await request.formData();

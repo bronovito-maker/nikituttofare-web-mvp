@@ -1,40 +1,16 @@
 'use server';
 
+import { requireAdminSession } from '@/lib/require-admin';
 import { revalidatePath } from 'next/cache';
 
 import type { Json } from '@/lib/database.types';
-import { createAdminClient, createServerClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-server';
 import { ImportEnvelopeSchema } from '@/lib/schemas/import';
 import { CreateJobEventSchema, CreateJobSchema, UpdateJobNoteSchema, UpdateJobSchema, UpdateJobStatusSchema } from '@/lib/schemas/jobs';
 
 async function requireAdmin() {
   const localAdminBypass = process.env.NODE_ENV === 'development' && process.env.NIKITUTTOFARE_LOCAL_ADMIN === 'true';
-  const authClient = await createServerClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await authClient.auth.getUser();
-
-  if (authError && !localAdminBypass) {
-    throw new Error('Accesso non autorizzato');
-  }
-
-  const { data: profile } = user
-    ? await authClient.from('profiles').select('role').eq('id', user.id).maybeSingle()
-    : { data: null };
-
-  const isAdmin =
-    profile?.role === 'admin' ||
-    user?.user_metadata?.role === 'admin' ||
-    user?.email === 'bronovito@gmail.com';
-
-  if (!isAdmin && !localAdminBypass) {
-    throw new Error('Accesso riservato all’amministrazione');
-  }
-
-  // Le Server Actions Admin usano il client di servizio dopo il controllo
-  // esplicito dell'identità, così non dipendono da una RLS incoerente con il
-  // controllo già usato da proxy e dashboard.
+  if (!localAdminBypass) await requireAdminSession();
   return createAdminClient();
 }
 

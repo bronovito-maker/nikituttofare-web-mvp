@@ -1,60 +1,53 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 import { useConsentCheck } from '@/components/providers/cookie-consent-provider';
 
 const GA_MEASUREMENT_ID = 'G-5HD3K53RNP';
 
+type AnalyticsWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  'ga-disable-G-5HD3K53RNP'?: boolean;
+};
+
 export function GoogleAnalytics() {
-  const [shouldLoad, setShouldLoad] = useState(false);
   const analyticsAllowed = useConsentCheck('analytics');
+  const pathname = usePathname();
+  // Only public pages: never send admin paths, tokens, query strings or contact details.
+  const enabled = process.env.NODE_ENV === 'production' && analyticsAllowed
+    && (pathname === '/' || pathname === '/privacy');
 
-  // Delay GA loading by 3 seconds to avoid blocking TBT / Core Web Vitals
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'development' && analyticsAllowed) {
-      const timer = setTimeout(() => {
-        setShouldLoad(true);
-      }, 3000);
-
-      return () => clearTimeout(timer);
+    const browser = window as AnalyticsWindow;
+    browser['ga-disable-G-5HD3K53RNP'] = !enabled;
+    if (!enabled) {
+      browser.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+      return;
     }
-  }, [analyticsAllowed]);
+    browser.dataLayer ??= [];
+    browser.gtag ??= function () { browser.dataLayer!.push(arguments); };
+    browser.gtag('consent', 'update', { analytics_storage: 'granted' });
+    browser.gtag('js', new Date());
+    browser.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+    browser.gtag('event', 'page_view', {
+      page_location: `${window.location.origin}${pathname}`,
+      page_path: pathname,
+    });
 
-  // Never load in development
-  if (process.env.NODE_ENV === 'development') {
-    return null;
-  }
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      const href = link?.getAttribute('href') ?? '';
+      const name = href.startsWith('tel:') ? 'phone_click'
+        : /^https:\/\/wa\.me\//.test(href) ? 'whatsapp_click' : null;
+      if (name) browser.gtag?.('event', name, { page_path: pathname, transport_type: 'beacon' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [enabled, pathname]);
 
-  // Wait for analytics consent
-  if (!analyticsAllowed) {
-    return null;
-  }
-
-  if (!shouldLoad) return null;
-
-  return (
-    <>
-      <Script
-        id="google-analytics-loader"
-        strategy="lazyOnload"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
-      <Script
-        id="google-analytics-init"
-        strategy="lazyOnload"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-              anonymize_ip: true
-            });
-          `,
-        }}
-      />
-    </>
-  );
+  return enabled ? <Script id="google-analytics-loader" strategy="afterInteractive"
+    src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} /> : null;
 }

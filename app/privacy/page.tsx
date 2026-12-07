@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 export const metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy - NikiTuttoFare',
   description: 'Informativa sulla privacy e trattamento dei dati personali di NikiTuttoFare.',
 };

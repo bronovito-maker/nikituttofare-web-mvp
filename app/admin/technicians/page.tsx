@@ -1,3 +1,4 @@
+import { isAuthorizedAdmin } from '@/lib/admin-authorization';
 import { createServerClient } from '@/lib/supabase-server'
 import { AddTechnicianDialog } from '@/components/admin/add-technician-dialog'
 import { Badge } from '@/components/ui/badge'
@@ -9,9 +10,7 @@ export default async function AdminTechniciansPage() {
     const supabase = await createServerClient()
     const { data: { user }, error } = await supabase.auth.getUser()
 
-    const isAdmin = user?.user_metadata?.role === 'admin' || user?.email === 'bronovito@gmail.com'
-
-    if (error || !user || !isAdmin) {
+    if (error || !user || !isAuthorizedAdmin(user)) {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center space-y-4">
                 <h1 className="text-4xl font-bold text-red-600">403 Forbidden</h1>

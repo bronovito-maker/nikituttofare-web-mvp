@@ -1,72 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useCookieConsent as useCookieConsentContext, type CookiePreferences } from '@/components/providers/cookie-consent-provider';
 import Link from 'next/link';
 import { Cookie, Shield } from 'lucide-react';
 
-const COOKIE_CONSENT_KEY = 'ntf_cookie_consent';
-
-type ConsentStatus = 'pending' | 'accepted' | 'rejected' | 'custom';
-
-interface CookiePreferences {
-  essential: boolean;  // Sempre true, necessari
-  analytics: boolean;  // Vercel Analytics
-  marketing: boolean;  // Future integrazioni
-}
-
 export function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(false);
+  const { showBanner, acceptAll, rejectOptional, savePreferences } = useCookieConsentContext();
   const [showDetails, setShowDetails] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
-    essential: true,
-    analytics: true,
-    marketing: false,
+    essential: true, analytics: false, marketing: false,
   });
-
-  useEffect(() => {
-    // Controlla se l'utente ha già espresso una preferenza
-    const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
-    if (!consent) {
-      // Mostra il banner dopo un delay più lungo per lasciare priorità al rendering del Hero (LCP)
-      const timer = setTimeout(() => setIsVisible(true), 3500);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  const saveConsent = (status: ConsentStatus, prefs: CookiePreferences) => {
-    const consent = {
-      status,
-      preferences: prefs,
-      timestamp: new Date().toISOString(),
-      version: '1.0',
-    };
-    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
-    setIsVisible(false);
-
-    // Se analytics è accettato, abilita Vercel Analytics
-    if (prefs.analytics && globalThis.window !== undefined) {
-      // Vercel Analytics si attiva automaticamente se presente
-      console.log('Analytics consent granted');
-    }
-  };
-
-  const handleAcceptAll = () => {
-    const prefs = { essential: true, analytics: true, marketing: true };
-    saveConsent('accepted', prefs);
-  };
-
-  const handleRejectOptional = () => {
-    const prefs = { essential: true, analytics: false, marketing: false };
-    saveConsent('rejected', prefs);
-  };
-
-  const handleSaveCustom = () => {
-    saveConsent('custom', preferences);
-  };
-
-  // Comportamento forzato: il banner è disattivato per prove tecniche
-  // Tutti i cookie sono considerati accettati di default nel Provider
-  return null;
+  const handleAcceptAll = acceptAll;
+  const handleRejectOptional = rejectOptional;
+  const handleSaveCustom = () => savePreferences(preferences);
+  if (!showBanner) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[200] p-4 pointer-events-none">
@@ -203,26 +151,7 @@ export function CookieBanner() {
   );
 }
 
-/**
- * Hook per controllare il consenso ai cookie
- */
+// Compatibility export for legacy consumers; one source of consent state.
 export function useCookieConsent() {
-  const [consent, setConsent] = useState<CookiePreferences | null>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        setConsent(parsed.preferences);
-      } catch {
-        setConsent({ essential: true, analytics: true, marketing: true });
-      }
-    } else {
-      // Default per disattivazione banner
-      setConsent({ essential: true, analytics: true, marketing: true });
-    }
-  }, []);
-
-  return consent || { essential: true, analytics: true, marketing: true };
+  return useCookieConsentContext().preferences;
 }

@@ -1,23 +1,11 @@
 'use server'
 
-import { createServerClient, createAdminClient } from '@/lib/supabase-server'
+import { createAdminClient } from '@/lib/supabase-server'
+import { requireAdminSession } from '@/lib/require-admin'
 import { revalidatePath } from 'next/cache'
 import { RegisterTechnicianSchema, TechnicianStatusSchema, DeleteTechnicianSchema } from '@/lib/schemas'
 import { ZodError } from 'zod'
 import { randomBytes } from 'crypto'
-
-const ADMIN_EMAIL = 'bronovito@gmail.com'
-
-async function checkAdmin() {
-  const supabase = await createServerClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (user?.email !== ADMIN_EMAIL) {
-    throw new Error('Non autorizzato: Accesso riservato admin')
-  }
-  return supabase
-}
 
 // Helper per normalizzare il telefono (rimuove spazi, assicura +39)
 function normalizePhone(phone: string): string {
@@ -55,7 +43,7 @@ export async function registerTechnician(formData: FormData) {
     // Validate with Zod
     const { fullName, phone, pin } = RegisterTechnicianSchema.parse(rawData);
 
-    await checkAdmin()
+    await requireAdminSession()
     const supabaseAdmin = createAdminClient()
 
     // Normalizza telefono per coerenza DB
@@ -116,57 +104,11 @@ export async function registerTechnician(formData: FormData) {
 }
 
 
-// --- GESTIONE LOGIN TECNICO (Public Action) ---
-
-export async function verifyAndLinkTechnician(phone: string, userId: string) {
-  const supabaseAdmin = createAdminClient()
-
-  console.log(`[verifyAndLinkTechnician] Start check for Phone: ${phone}, UserId: ${userId}`);
-
-  // Normalizza l'input per cercare nel DB
-  const formattedPhone = normalizePhone(phone)
-  console.log(`[verifyAndLinkTechnician] Normalized Phone: ${formattedPhone}`);
-
-  // 1. Cerca se esiste un profilo tecnico con questo telefono
-  const { data: profile, error } = await supabaseAdmin
-    .from('profiles')
-    .select('*')
-    .eq('phone', formattedPhone)
-    .eq('role', 'technician')
-    .single()
-
-  if (error || !profile) {
-    console.error(`[verifyAndLinkTechnician] Profile not found or error. Error: ${error?.message}`);
-    // Fallback search: Try without +39 or with different format if the first failed?
-    // For now, strict match on normalized phone is best security.
-    return { success: false, message: 'Nessun account tecnico trovato per questo numero.' }
-  }
-
-  console.log(`[verifyAndLinkTechnician] Profile found: ${profile.id} (Role: ${profile.role})`);
-
-  // 2. Se l'ID è diverso (es. creato via Admin vs Login OTP),
-  // qui dovremmo gestire il merge o l'aggiornamento.
-  // Per ora, siccome non possiamo cambiare l'ID facilmente se è PK referenziata,
-  // assumiamo che il controllo del telefono sia sufficiente per "autorizzare" l'ingresso
-  // in un contesto MVP, oppure aggiorniamo metadati se necessario.
-
-  // NOTA: In un sistema reale, dovremmo migrare i dati dal vecchio ID (creato da Admin)
-  // al nuovo ID (creato da OTP) oppure forzare l'OTP a usare lo stesso ID (richiede custom auth).
-
-  // Per sbloccare il build e l'MVP:
-  // Se l'utente è autenticato (userId esiste) e il telefono corrisponde a un tecnico,
-  // diamo OK.
-
-  // Opzionale: update last login
-  return { success: true }
-}
-
-
 // --- GESTIONE TICKETS ---
 
 // Replaces Close Ticket with Force Close Ticket functionality or adds alias
 export async function forceCloseTicket(ticketId: string): Promise<void> {
-  await checkAdmin()
+  await requireAdminSession()
   const supabaseAdmin = createAdminClient()
 
   const { error } = await supabaseAdmin
@@ -194,7 +136,7 @@ export async function toggleTechnicianStatus(technicianIdIn: string, isActiveIn:
   try {
     const { technicianId, isActive } = TechnicianStatusSchema.parse({ technicianId: technicianIdIn, isActive: isActiveIn });
 
-    await checkAdmin()
+    await requireAdminSession()
     const supabaseAdmin = createAdminClient()
 
     const { error } = await supabaseAdmin
@@ -220,7 +162,7 @@ export async function deleteTechnician(technicianIdIn: string) {
   try {
     const { technicianId } = DeleteTechnicianSchema.parse({ technicianId: technicianIdIn });
 
-    await checkAdmin()
+    await requireAdminSession()
     const supabaseAdmin = createAdminClient()
 
     // 1. Security Check: Check for associated tickets

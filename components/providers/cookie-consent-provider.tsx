@@ -47,35 +47,42 @@ interface CookieConsentContextType {
 
 const defaultPreferences: CookiePreferences = {
     essential: true,
-    analytics: true,
-    marketing: true,
+    analytics: false,
+    marketing: false,
 };
 
 const CookieConsentContext = createContext<CookieConsentContextType | null>(null);
 
 export function CookieConsentProvider({ children }: Readonly<{ children: ReactNode }>) {
-    const [status, setStatus] = useState<ConsentStatus>('accepted');
+    const [status, setStatus] = useState<ConsentStatus>('pending');
     const [preferences, setPreferences] = useState<CookiePreferences>(defaultPreferences);
-    const [showBanner, setShowBanner] = useState(false);
-    const [isLoaded, setIsLoaded] = useState(false);
+    const [showBanner, setShowBanner] = useState(true);
 
     // Load consent from localStorage on mount
     useEffect(() => {
-        const stored = globalThis.localStorage?.getItem(COOKIE_CONSENT_KEY);
-
-        if (stored) {
+        const restore = () => {
             try {
-                const data: ConsentData = JSON.parse(stored);
-                setStatus(data.status);
-                setPreferences(data.preferences);
+                const raw = globalThis.localStorage?.getItem(COOKIE_CONSENT_KEY);
+                const data = raw ? JSON.parse(raw) as ConsentData : null;
+                const valid = data && ['accepted', 'rejected', 'custom'].includes(data.status)
+                    && typeof data.preferences?.analytics === 'boolean'
+                    && typeof data.preferences?.marketing === 'boolean';
+                setStatus(valid ? data.status : 'pending');
+                setPreferences(valid ? { ...data.preferences, essential: true } : defaultPreferences);
+                setShowBanner(!valid);
             } catch {
-                // Invalid data, keep default (accepted)
+                setStatus('pending');
+                setPreferences(defaultPreferences);
+                setShowBanner(true);
             }
-        }
-
-        // Always ensure banner is hidden for this specific request
-        setShowBanner(false);
-        setIsLoaded(true);
+        };
+        restore();
+        globalThis.addEventListener('cookie-consent-changed', restore);
+        globalThis.addEventListener('storage', restore);
+        return () => {
+            globalThis.removeEventListener('cookie-consent-changed', restore);
+            globalThis.removeEventListener('storage', restore);
+        };
     }, []);
 
     const saveConsent = useCallback((newStatus: ConsentStatus, prefs: CookiePreferences) => {
@@ -126,12 +133,6 @@ export function CookieConsentProvider({ children }: Readonly<{ children: ReactNo
         savePreferences,
         resetConsent,
     }), [status, preferences, showBanner, acceptAll, rejectOptional, savePreferences, resetConsent]);
-
-    // Don't render anything until we've loaded from localStorage
-    // to prevent hydration mismatches
-    if (!isLoaded) {
-        return <>{children}</>;
-    }
 
     return (
         <CookieConsentContext.Provider value={contextValue}>
